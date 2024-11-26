@@ -7,3 +7,17 @@ A) Admin, Custom-Install "Katze", Tab "Custom" und dort einfach `iobroker.matter
 B) SSH, cd /opt/iobroker, npm i iobroker.matter@0.2.0, iob upload matter 
 
 und dann initial unter Adapter auf "+" um eine Instanz zu erzeugen (gilt für beide Varianten)
+
+
+# Test Usecases für Alpha Test
+## Controller: 
+Matter Geräte nehmen und pairen. Erstmal egal ob per ioBroker App ganz frisch oder über einen zusätzlichen Pairing-code wenn schon im Netzwerk z.B. bei Google oder so.
+Dann schauen das das Gerät das tut was es sol wenn Ihr es über die States kontrolliert.
+In den Einstellungen könnt Ihr nochdie "App Cluster States "exposen, dann kommen noch mehr states im matter.0.controller.X baum dazu unter jeweils "data" mit mehr. Da kann ich später nochmal was zu schreiben
+ggf wirklich Geräte noch mit Apple o.ä. pairen und dann von beiden seiten kontrollieren und prüfen das die Werte passen zu dem was der andere anzeigt und so. Ebenso Wenn am Geräte Kontrollen sind das die funktionieren.
+
+## Bridges/Devices:
+legt eine (mehrere) Bridges an, packt Eure ioBroker Gerätre rein und probiert aus wenn, mit Apple, Google &Co gepaired, das alles funktioniert in beide Richtungen.
+
+## Controller + Bridge mit zwei ioBroker Systemen
+Was ich gestern noch vergessen habe, was auch getestet werden könnte ist einfach den Adapter als Bridge zu nutzen und auf einem zweiten Host (der gleiche müsste auch gehen aber vllt besser die Logs getrennt zu haben sonst wirds undurchsichtig) als Controller und dann diese Bridge pairen. Auch hier wäre zu testen.
