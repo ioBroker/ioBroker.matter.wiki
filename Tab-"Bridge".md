@@ -1,0 +1,1 @@
+Hier kommen alle Infos rein, wie man ein Gerät in ioBroker mappt und es dann in den verschiedenen Plattformen anlernt.
