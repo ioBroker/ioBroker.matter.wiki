@@ -4,7 +4,7 @@ Welcome to the ioBroker.matter wiki!
 ## Installation
 A) Admin, Custom-Install "Katze", Tab "Custom" und dort einfach `iobroker.matter@0.x.y` eingeben
 
-B) SSH, cd /opt/iobroker, npm i iobroker.matter@0.x.y, iob upload matter 
+B) SSH, cd /opt/iobroker, `npm i iobroker.matter@0.x.y`, iob upload matter 
 
 und dann initial unter Adapter auf "+" um eine Instanz zu erzeugen (gilt für beide Varianten)
 
