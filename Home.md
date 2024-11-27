@@ -8,7 +8,7 @@ B) SSH, cd /opt/iobroker, npm i iobroker.matter@0.x.y, iob upload matter
 
 und dann initial unter Adapter auf "+" um eine Instanz zu erzeugen (gilt für beide Varianten)
 
-Die aktuell verfügbare Version auf npm findet man hier: https://www.npmjs.com/package/iobroker.matter
+Die aktuell verfügbare Version "0.x.y" auf npm sieht man hier: https://www.npmjs.com/package/iobroker.matter
 
 
 ## Test Usecases für Alpha Test
