@@ -23,3 +23,11 @@ Die aktuell verfügbare Version "0.x.y" auf npm sieht man hier: https://www.npmj
 
 ### Controller + Bridge mit zwei ioBroker Systemen
 Was ich gestern noch vergessen habe, was auch getestet werden könnte ist einfach den Adapter als Bridge zu nutzen und auf einem zweiten Host (der gleiche müsste auch gehen aber vllt besser die Logs getrennt zu haben sonst wirds undurchsichtig) als Controller und dann diese Bridge pairen. Auch hier wäre zu testen.
+
+
+## Test Objekte und Aliase für virtuelle Devices
+Im Admin Tab unter Objekte können über den Button "Objektbaum aus Json-Datei hinzufügen" die folgenden Objekte unter 0_userdata.0.States-For-Devices und alias.0.Test-Devices importiert werden, welche zu Testzwecken von virtuellen Geräten mit dem Matter Adapter verwendet werden können.
+
+* Zuerst 0_userdata.0.States-For-Devices importieren: [0_userdata.0.States-For-Devices.json](https://github.com/user-attachments/files/17940379/0_userdata.0.States-For-Devices.json)
+
+* Danach alias.0.Test-Devices importieren: [alias.0.Test-Devices.json](https://github.com/user-attachments/files/17940384/alias.0.Test-Devices.json)
