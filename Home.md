@@ -20,6 +20,9 @@ Die aktuell verfügbare Version "0.x.y" auf npm sieht man hier: https://www.npmj
 
 ### Bridges/Devices:
 * legt eine (mehrere) Bridges an, packt Eure ioBroker Gerätre rein und probiert aus wenn, mit Apple, Google &Co gepaired, das alles funktioniert in beide Richtungen.
+* Jedes Ökosystem hat unterschiedliche Grenzwerte für Geräte pro Bridge und dergleichen. Wenn also eine hohe Anzahl von Geräten (es gibt Testergebnisse bis zu 64, die zumindest bei Apple, Google und - etwas seltsam - Amazon funktionieren sollten) in einer Bridge zu Problemen führt, versuchen Sie bitte, sie auf mehrere Bridges aufzuteilen. Ich würde mich auch freuen, die praktischen Grenzen herauszufinden, also bitte berichten Sie mir Ihre Erfahrungen.
+
+Übersetzt mit DeepL.com (kostenlose Version)
 
 ### Controller + Bridge mit zwei ioBroker Systemen
 Was ich gestern noch vergessen habe, was auch getestet werden könnte ist einfach den Adapter als Bridge zu nutzen und auf einem zweiten Host (der gleiche müsste auch gehen aber vllt besser die Logs getrennt zu haben sonst wirds undurchsichtig) als Controller und dann diese Bridge pairen. Auch hier wäre zu testen.
