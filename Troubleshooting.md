@@ -1,4 +1,4 @@
-tbd
+
 ## IPV6 Kommunikation mit Alexa (Echo4 etc) bei Kopplung mit Thread Geräten:## 
 
 Bestimmt kann man das noch optimieren 😉
