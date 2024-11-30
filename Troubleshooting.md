@@ -15,11 +15,17 @@ Aktive Netwerkschnittstelle: wlp0s20f3
         accept_ra 2
 
 Kontrolle der Einstellungen: (sudo voranstellen)
+
 sysctl -n net.ipv6.conf.wlp0s20f3.forwarding
+
 0
+
 sysctl -n net.ipv6.conf.wlp0s20f3.accept_ra
+
 2
+
 sysctl -n net.ipv6.conf.wlp0s20f3.accept_ra_rt_info_max_plen
+
 64
 
 Ich sehe schon, das die Einträge konsistent sind, habe aber immer mal wieder eine Einstellung geändert->reboot->Test, so läuft es jetzt aber.
