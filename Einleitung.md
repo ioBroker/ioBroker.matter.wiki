@@ -1,5 +1,5 @@
 # Einführung
-
+Mit dem Matter Adapter in ioBroker ist es möglich Matter-basierte Geräte direkt mit ioBroker zu verknüpfen und somit zu steuern
 
 # Technische Voraussetzungen
 
@@ -14,6 +14,12 @@ Wenn threadfähige Endgeräte eingebunden werden sollen, ist eine Hardware notwe
 * Euer Netzwerk sollte IPv6 aktiviert haben und keine VLANs oder Systeme haben die UDP Routing unterbinden! Das gilt vom Hub zu ioBroker Host zu Handy-Apps - also alle miteinander müssen im gleichen Netzsegment sein
 * Wer Docker nutzt muss aktuell "Host" mode nutzen - ebenfalls wegen UDP.
 * Proxmox LXC gehen ebenso nicht weil die Proxmox Hosts keine IPv6 Adresse beziehen im Normalfall und damit IPv6 fehlt! Also Proxmox aktuell nur in einer VM die IPv6 hat
+
+## Matterfähige-Geräte an ioBroker anlernen
+Um matterfähige Geräte direkt an ioBroker anlernen zu können wird die ioBroker VISU App sowie eine ioBroker Assistenten Lizenz (https://iobroker.pro/www/) benötigt
+
+ioBroker VISU App Google Play: https://play.google.com/store/apps/details?id=com.iobroker.visu&hl=de&pli=1 <br>
+ioBroker VISU App Apple:https://apps.apple.com/de/app/iobroker-visu/id1673095774 
 
 
 
