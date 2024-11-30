@@ -31,4 +31,4 @@ sysctl -n net.ipv6.conf.wlp0s20f3.accept_ra_rt_info_max_plen
 
 64
 
-Ich sehe schon, das die Einträge konsistent sind, habe aber immer mal wieder eine Einstellung geändert->reboot->Test, so läuft es jetzt aber.
+Ich sehe schon, das die Einträge nicht konsistent sind, habe aber immer mal wieder eine Einstellung geändert->reboot->Test, so läuft es jetzt aber.
