@@ -2,7 +2,8 @@
 [Dokumentation 🇩🇪](Home) 
 
 1. [Einleitung](Einleitung) 
-2. [Tab-"Bridge"](Tab-"Bridge") 
+2. [Tab-"Allgemein"](Tag-"Allgemein")
 3. [Tab-"Controller"](Tab-"Controller")
-4. [Unterschiedliches-Verhalten-in-den-Ökosystemen](Unterschiedliches-Verhalten-in-den-Ökosystemen)
-5. [Troubleshooting](Troubleshooting)
+4. [Tab-"Bridge"](Tab-"Bridges"-und-"Geräte") 
+5. [Unterschiedliches-Verhalten-in-den-Ökosystemen](Unterschiedliches-Verhalten-in-den-Ökosystemen)
+6. [Troubleshooting](Troubleshooting)
