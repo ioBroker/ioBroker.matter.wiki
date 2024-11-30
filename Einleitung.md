@@ -2,7 +2,7 @@
 Mit dem ioBroker Matter Adapter ist es möglich folgende Anwendungsfälle abzubilden:
 * Matter-basierte Geräte können direkt mit ioBroker verknüpft und somit eingelesen / gesteuert werden
 * Bereitstellung von ioBroker Matter Bridges: Matter Bridges können mehrere Geräte enthalten und sind die einfachste Möglichkeit, ioBroker-Geräte in ein Matter-kompatibles Ökosystem zu integrieren.
-* ioBroker stellt auf Basis von ioBroker-Geräten / ioBroker-States virtuelle Matter Geräte zur Verfügung, welche an einem Matter-kompatiblen Ökosystem angelernt werden können
+* ioBroker stellt auf Basis von ioBroker-Geräten / ioBroker-States einzelne virtuelle Matter Geräte zur Verfügung, welche an einem Matter-kompatiblen Ökosystem angelernt werden können
 
 # Technische Voraussetzungen
 
