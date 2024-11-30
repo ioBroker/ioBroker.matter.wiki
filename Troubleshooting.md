@@ -12,7 +12,7 @@ Aktive Netwerkschnittstelle: wlp0s20f3
 
 /etc/network/interfaces
 - iface wlp0s20f3 inet6 auto
-        accept_ra 2
+   --     accept_ra 2
 
 Kontrolle der Einstellungen: (sudo voranstellen)
 
