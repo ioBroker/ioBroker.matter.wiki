@@ -21,6 +21,7 @@ Die aktuell verfügbare Version "0.x.y" auf npm sieht man hier: https://www.npmj
 ### Bridges/Devices:
 * legt eine (mehrere) Bridges an, packt Eure ioBroker Gerätre rein und probiert aus wenn, mit Apple, Google &Co gepaired, das alles funktioniert in beide Richtungen.
 * Jedes Ökosystem hat unterschiedliche Grenzwerte für Geräte pro Bridge und dergleichen. Wenn also eine hohe Anzahl von Geräten (es gibt Testergebnisse bis zu 64, die zumindest bei Apple, Google und - etwas seltsam - Amazon funktionieren sollten) in einer Bridge zu Problemen führt, versuchen Sie bitte, sie auf mehrere Bridges aufzuteilen. Ich würde mich auch freuen, die praktischen Grenzen herauszufinden, also bitte berichten Sie mir Ihre Erfahrungen.
+** Google: 70 Geräte (weiter nicht ausprobiert von Feuersturm) liesen sich innerhalb einer Bridge hinzufügen
 
 
 ### Controller + Bridge mit zwei ioBroker Systemen
