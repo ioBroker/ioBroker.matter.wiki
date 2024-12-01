@@ -2,7 +2,7 @@ Welcome to the ioBroker.matter wiki!
 
 # Alpha Test
 ## Installation
-A) Admin, Custom-Install "Katze", Tab "Custom" und dort einfach `iobroker.matter@0.x.y` eingeben
+A) Admin, Custom-Install "Katze", Tab "Benutzerdefiniert" und dort einfach `iobroker.matter@0.x.y` eingeben
 
 B) SSH, cd /opt/iobroker, `npm i iobroker.matter@0.x.y`, iob upload matter 
 
