@@ -22,6 +22,9 @@ Ob eure Hardware geeignet ist, könnt ihr z.B. hier nachschauen: https://matter-
 
 ## ioBroker
 * Der ioBroker Matter Adapter braucht ~160 MByte RAM
+* Eine ioBroker Assistenten-Lizenz (https://iobroker.pro/www/pricing#assistant) ist bei folgenden Anwendungsfällen notwendig:
+  * xx
+  * xx
 
 ## Matterfähige-Geräte an ioBroker anlernen
 Um matterfähige Geräte direkt an ioBroker anlernen zu können wird die ioBroker VISU App sowie eine ioBroker Assistenten Lizenz (https://iobroker.pro/www/) benötigt
