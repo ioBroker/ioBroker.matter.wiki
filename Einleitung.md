@@ -22,12 +22,11 @@ Ob eure Hardware geeignet ist, könnt ihr z.B. hier nachschauen: https://matter-
 
 ## ioBroker
 * Der ioBroker Matter Adapter braucht ~160 MByte RAM
-* Eine ioBroker Assistenten-Lizenz (https://iobroker.pro/www/pricing#assistant) ist bei folgenden Anwendungsfällen notwendig:
-  * xx
-  * xx
-
-## Matterfähige-Geräte an ioBroker anlernen
-Um matterfähige Geräte direkt an ioBroker anlernen zu können wird die ioBroker VISU App sowie eine ioBroker Assistenten Lizenz (https://iobroker.pro/www/) benötigt
+* Ohne eine gültige ioBroker Assistenten-Lizenz (https://iobroker.pro/www/pricing#assistant) gelten folgende Limitierungen:
+  * Anlegen von nur einer Bridge mit bis zu 5 Geräten in dieser Bridge
+  * Anlegen von maximal 2 einzelne Geräte
+* Mit einer gültigen ioBroker Assistenten-Lizenz sind diese Limitierungen aufgehoben (mit der Außnahme beim Alexa-Ökosystem, wo aktuell nur maximal eine Bridge unterstützt wird)
+* Um matterfähige Geräte direkt an den ioBroker Matter-Controller anlernen zu können wird die ioBroker VISU App, eine ioBroker Assistenten Lizenz (https://iobroker.pro/www/) sowie ein eingerichteter Cloud IoT-Verbindung (iot) Adapter benötigt
 
 ioBroker VISU App Google Play: https://play.google.com/store/apps/details?id=com.iobroker.visu&hl=de&pli=1 <br>
 ioBroker VISU App Apple:https://apps.apple.com/de/app/iobroker-visu/id1673095774 
