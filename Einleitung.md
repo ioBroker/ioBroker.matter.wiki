@@ -20,6 +20,9 @@ Ob eure Hardware geeignet ist, könnt ihr z.B. hier nachschauen: https://matter-
 * Wer Docker nutzt muss aktuell "Host" mode nutzen - ebenfalls wegen UDP.
 * Proxmox LXC gehen ebenso nicht weil die Proxmox Hosts keine IPv6 Adresse beziehen im Normalfall und damit IPv6 fehlt! Also Proxmox aktuell nur in einer VM die IPv6 hat
 
+## ioBroker
+* Der ioBroker Matter Adapter braucht ~160 MByte RAM
+
 ## Matterfähige-Geräte an ioBroker anlernen
 Um matterfähige Geräte direkt an ioBroker anlernen zu können wird die ioBroker VISU App sowie eine ioBroker Assistenten Lizenz (https://iobroker.pro/www/) benötigt
 
