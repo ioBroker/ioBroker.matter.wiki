@@ -2,11 +2,8 @@ Auf dieser Seite wird gesammelt an welchen Stellen sich die verschiedenen Ökoys
 
 
 ### Temperatur
-
-ioBroker stellt Mattergerät "Temperatur" zur Verfügung 
-
-* Apple: Temperaturwert wird genau in der App angezeigt
-* Google: Temperaturwert wird in der App gerundet angezeigt
+* Google: Der Temperaturwert wird in der App auf 0.5° gerundet angezeigt
 
 ### Water leak Sensor
-* Wird aktuell von Google nicht unterstützt
+* Google: Nicht unterstützt
+* Amazon: Nicht unterstützt
