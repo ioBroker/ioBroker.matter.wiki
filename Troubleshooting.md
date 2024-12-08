@@ -1,5 +1,5 @@
 
-## IPV6 Kommunikation mit Alexa (Echo4 etc) bei Kopplung mit Thread Geräten: 
+## IPV6 Kommunikation für Nutzung von Thread Geräten: 
 
 Bestimmt kann man das noch optimieren 😉
 Aktive Netwerkschnittstelle: wlp0s20f3
