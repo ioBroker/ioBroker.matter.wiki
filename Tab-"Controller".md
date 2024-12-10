@@ -16,3 +16,4 @@ Der Kopplungscode / QR Code, welcher auf dem Matter Gerät aufgedruckt ist, kann
 * Klicke auf "Apps & Dienste verknüpfen"
 * Wähle "Kopplungscode verwenden" oder "Per QR-Code teilen"
 * Kopplungscode oder QR-Code im ioBroker Matter Controller Popup eingeben
+* Das Matter Gerät wird jetzt im ioBroker Matter Controller hinzugefügt und als Node + Device angezeigt
