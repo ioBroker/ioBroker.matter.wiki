@@ -1,6 +1,24 @@
 Hierunter kommen alle Infos, wie man ein Gerät auf den verschiedenen Plattform zur Kommisionierung freigibt (wenn bereits gepaired) oder ein Gerät grundlegend neu kommisioniert.
 
 
+# Unverknüpftes Matter Gerät mit ioBroker Matter Controller verbinden
+Um ein unverknüpftes Matter Gerät (Gerät ist entweder neu oder auf die Werkseinstellungen zurückgesetzt) am ioBroker Matter Controller anzulernen müssen folgende Schritte durchgeführt werden
+
+Vorraussetzungen:
+* ioBroker VISU App ist installiert 
+* ioBroker Assistenten Lizenz ist vorhanden und in der ioBroker VISU App konfiguriert 
+* ioBroker iot Adapter ist installiert und konfiguriert
+* Siehe auch https://github.com/ioBroker/ioBroker.matter/wiki/Einleitung#iobroker
+
+Anleitung
+* ioBroker VISU App starten und im Burger Menü "Matter" auswählen
+* Auswahl "Nein, das Gerät ist neu." betätigen
+* Matter-Instanz wählen (in der Regel matter.0) und Button "Gerät hinzufügen" auswählen
+* Matter QR-Code am Matter Gerät scannen oder Kopplungscode vom Matter Gerät manuell eingeben
+* Einrichtungsdialog am Handy bis zur Fertigstellung weiter befolgen
+* Nach erfolgreicher Bestätigung in der Handy App ist das Gerät im ioBroker Controller jetzt sichtbar
+
+
 # Geräte per Pairing-Code oder QR-Code hinzufügen
 Über dieses Menü wird ein Matter Gerät, welches bereits mit einem Matter fähgiem Ökosytem verbunden ist (z.B. Google Home) mit dem ioBroker Matter Controller verbunden.
 
