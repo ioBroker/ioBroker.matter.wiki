@@ -19,7 +19,7 @@ Wenn threadfähige Endgeräte eingebunden werden sollen, ist eine Hardware notwe
 <br><br>
 Ob eure Hardware geeignet ist, könnt ihr z.B. hier nachschauen: https://matter-smarthome.de/diese-geraete-produkte-sind-kompatibel-mit-matter/
 
-Die folgenden Systeme funktionieren aktuell **nicht** als Controller um iobroekr Geräte oder Bridges zu nutzen:
+Die folgenden Systeme funktionieren aktuell **nicht** als Controller um iobroker Geräte oder Bridges zu nutzen:
 * Aqara Hub M3
 * Yandex
 
