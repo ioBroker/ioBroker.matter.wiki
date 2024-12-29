@@ -6,7 +6,7 @@ Kurze Erklärung zum Thema SLAAC: https://www.elektronik-kompendium.de/sites/net
 
 ![grafik](https://github.com/user-attachments/assets/dd848483-c251-4e45-bd31-c50362be8c59)
 
-Erfolgreich getestet mit Ubuntu 24.04, Debian 12 + Fritzbox 7530 mit Defaulteinstellungen für "IPv6 Einstellungen"
+Erfolgreich getestet mit Ubuntu 24.04, Debian 12 + Fritzbox 7530 mit DHCP + Defaulteinstellungen für "IPv6 Einstellungen"
 
 
 
