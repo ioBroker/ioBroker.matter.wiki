@@ -1,12 +1,12 @@
 # IPv6 Konfiguration des ioBroker Host Systems
-## Proxmox LXC Container mit Ubuntu
+## Proxmox LXC Container mit Ubuntu & Debian
 Um IPv6 für den ioBroker Matter Adapter verwenden zu können, muss im LXC Container in Proxmox die Option "SLAAC" aktiviert werden.
 
 Kurze Erklärung zum Thema SLAAC: https://www.elektronik-kompendium.de/sites/net/1902141.htm
 
 ![grafik](https://github.com/user-attachments/assets/dd848483-c251-4e45-bd31-c50362be8c59)
 
-Erfolgreich getestet mit Ubuntu 24.04 + Fritzbox 7530 mit Defaulteinstellungen für "IPv6 Einstellungen"
+Erfolgreich getestet mit Ubuntu 24.04, Debian 12 + Fritzbox 7530 mit Defaulteinstellungen für "IPv6 Einstellungen"
 
 
 
