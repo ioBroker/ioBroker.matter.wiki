@@ -33,7 +33,7 @@ Die folgenden Systeme funktionieren aktuell **nicht** als Controller um iobroker
 * Ohne eine gültige ioBroker Assistenten- oder Fernzugriffs-Lizenz (https://iobroker.pro/www/pricing#assistant) gelten folgende Limitierungen:
   * Anlegen von nur einer Bridge mit bis zu 5 Geräten in dieser Bridge
   * Anlegen von maximal 2 einzelnen Geräte
-* Mit einer gültigen ioBroker Assistenten- oder FernzugriffsLizenz sind diese Limitierungen aufgehoben (mit der Außnahme beim Alexa-Ökosystem, wo aktuell nur maximal eine Bridge pro Adapter-Instanz unterstützt wird)
+* Mit einer gültigen ioBroker Assistenten- oder FernzugriffsLizenz sind diese Limitierungen aufgehoben (mit der Ausnahme beim Alexa-Ökosystem, wo aktuell nur maximal eine Bridge pro Adapter-Instanz unterstützt wird)
 * Um matterfähige Geräte direkt an den ioBroker Matter-Controller anlernen zu können wird idealerweise die ioBroker VISU App, eine ioBroker Assistenten- oder Fernzugriffs-Lizenz (https://iobroker.pro/www/pricing#assistant) sowie ein eingerichteter "Cloud IoT-Verbindung" (iot) Adapter benötigt. Matterfähige Geräte, welche schon im IP-Netzwerk sind (z.B. weil Sie schon über ein anderes Ökosystem angelernt wurden), können alternativ direkt über die Controller UI im Adapter angelernt werden. Auch ein anlernen übr das BLE vom ioBroker Host ohne die VISU App kann in bestimmten Fällen funktionieren, ist aber nicht so einfach wie mit der VISU App.
 
 ioBroker VISU App Google Play: https://play.google.com/store/apps/details?id=com.iobroker.visu&hl=de&pli=1 <br>
