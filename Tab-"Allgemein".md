@@ -13,6 +13,7 @@ Das Alexa Ökosysteme unterstützt aktuell nur eine ioBroker Matter Bridge (übe
 Mit diesem Label kann ein individueller ioBroker Matter Controller Name (Matter Fabric) vergeben werden. Dieses Label hat nur einen einfluss auf den ioBroker Matter Controller.
 Wenn kein Wert eingetragen ist, wird als Defaultwert für den ioBroker Matter Controller Namen "iobroker matter.[Instanznummer]" verwendet.
 Ist ein Matter-Gerät mit einem Matter Ökosystem verbunden sowie mit dem ioBroker Matter Controller, dann wird in der App vom Matter Ökosystem bei den Verknüpfungseigenschaften neben dem Anbieter z.B. Google Home auch "ioBroker matter.0" oder der individuell vergebenene Name vom ioBroker Matter Controller angezeigt
+
 ![grafik](https://github.com/user-attachments/assets/74b8db6c-0e07-4e56-ac54-26d28b839b2c)
 
 
