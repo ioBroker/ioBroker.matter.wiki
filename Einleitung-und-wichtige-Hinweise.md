@@ -50,12 +50,12 @@ Die folgenden Systeme funktionieren aktuell **nicht** als Controller um iobroker
 
 
 # Allgemeine Vorraussetzungen
-* One instance of the adapter is bound to one host (aka IP). Multiple instances require a multi-host setup.
-* Make sure IPv6 is enabled in your network and the host you use this adapter on has an IPv6 address
-  * If you use LXC containers in Proxmox, this is like **not** given because Proxmox hosts are normally not configured for IPv6! A solution you can try is described in the [Wiki](https://github.com/ioBroker/ioBroker.matter/wiki/Troubleshooting)
-* Make sure that UDP packages can flow between the devices, your mobile app, the hubs and the host you use this adapter on!
-  * Mainly make sure to **not** use VLANs, because UDP is usually not routed between VLANs! Or find out how to configure your router to allow this (Fritz Box! does not work with this!)
-  * If you use Docker containers, make sure to use **Host Mode** to allow UDP packages to flow between the containers and the host. Bridged network mode does not work with UDP packages!
+* Eine Instanz des Adapters ist an einen Host (aka IP) gebunden. Mehrere Instanzen erfordern ein Multi-Host-Setup.
+* Stelle sicher, dass IPv6 im Netzwerk aktiviert ist und der Host, auf dem dieser Adapter verwendet wird, eine IPv6-Adresse hat.
+  * Wenn LXC-Container in Proxmox verwendet werden, ist dies so gut wie **nicht** gegeben, da Proxmox-Hosts normalerweise nicht für IPv6 konfiguriert sind! Eine Lösung ist im [Wiki](https://github.com/ioBroker/ioBroker.matter/wiki/Troubleshooting) beschrieben
+* Stelle sicher, dass UDP-Pakete zwischen den Geräten, der mobilen App, den Hubs und dem Host, auf dem der Adapter verwendet wird, fließen können!
+  * Stellen vor allem sicher, dass **keine** VLANs verwendet werden, da UDP normalerweise nicht zwischen VLANs geroutet werden! Oder finden heraus, wie der Router konfigurieren werden muss, dass er dies zulässt (Fritz Box! funktioniert damit nicht!)
+  * Wenn ioBroker in einem Docker-Container verwendet wird, stelle sicher, dass der **Host-Modus** verwendet wird, damit UDP-Pakete zwischen den Containern und dem Host fließen können. Der Bridged-Netzwerkmodus funktioniert nicht mit UDP-Paketen!
 
 ### Prerequisites to Expose ioBroker devices as Matter Bridges or Devices
 Important: In order to expose more than 5 Bridged devices or to expose additional separate Devices or Bridges, you need to have a Matter Pro Account with an active Assistant or Remote Control License and enter this into the adapter configuration! Please support our team with the efforts we invest in Matter with this. Controller usage is not limited by this.
