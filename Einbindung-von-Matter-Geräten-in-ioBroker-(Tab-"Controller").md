@@ -101,3 +101,10 @@ They are only needed for special cases and for debugging or to deeply explore th
 If you enable them, you will see a lot of additional states that are not needed for normal operation.
 Any changes to the writable states can break the functionality of the devices.
 So please only use them if you know what you are doing!
+
+
+In allen normalen Anwendungsfällen sollten die System-Cluster-States nicht verwenden müssen.
+Die System-Cluster-States werden nur in besonderen Fällen und zur Fehlersuche oder zur eingehenden Untersuchung der Matter-Cluster-Daten benötigt.
+Wenn diese States aktiviert werden, werden eine Menge zusätzlicher Zustände angezeigt, welche für den normalen Betrieb nicht benötigt werden.
+Jegliche Änderungen an den beschreibbaren Zuständen können die Funktionalität der Geräte beeinträchtigen.
+Verwenden diese States also nur, wenn du weißt, was du tust!
