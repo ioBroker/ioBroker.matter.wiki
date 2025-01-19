@@ -8,7 +8,7 @@ Vorraussetzungen:
 * ioBroker VISU App ist installiert 
 * ioBroker Assistenten Lizenz ist vorhanden und in der ioBroker VISU App konfiguriert 
 * ioBroker iot Adapter ist installiert und konfiguriert
-* Siehe auch https://github.com/ioBroker/ioBroker.matter/wiki/Einleitung#iobroker
+* Siehe auch https://github.com/ioBroker/ioBroker.matter/wiki/Einleitung-und-wichtige-Hinweise#iobroker
 
 Anleitung
 * ioBroker VISU App starten und im Burger Menü "Matter" auswählen
