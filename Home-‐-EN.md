@@ -86,3 +86,78 @@ Important: In order to expose more than 5 Bridged devices or to expose additiona
 | Window Covering                      | Blind or BlindButtons based on supported features |
 
 ... more to come
+
+
+## Usage information
+TBD
+
+### Wording: Node vs Device
+TBD
+
+### Using the Matter Controller
+TBD
+
+#### Pairing nodes
+TBD
+
+#### Overview of the nodes and devices (UI)
+TBD
+
+#### Overview of the devices (Objects)
+TBD
+
+#### Using the devices (ioBroker Device compatible states)
+This is the default mode for all supported device types where ioBroker has a matching own device type.
+In this case, the functionality is conveniently abstracted as defined in ioBroker and how it is mapped for many other adapter states.
+The exposed functionality is limited to what ioBroker defines for the device type and should allow all normal operations.
+
+If you need more granularity and access to device-specific functionality or settings, you can enable the "Application Cluster states" for this node or device to gain access (see below).
+
+#### Using the Application Cluster states (needs to be enabled!)
+Note: This is considered Advanced Usage!
+
+Sometimes it might be handy to also see more internal details of the device or to access more specific functionality of the device.
+In this case, you can enable the "Application Cluster states" for the node or device.
+This, e.g., allows setting the sensitivity for a motion sensor.
+When enabled for a node (valid then for all devices exposed by the node) or a device, you will see a lot of additional states in an object's folder `data`. 
+
+The details are structured by the application cluster and separated in attributes (data states) and commands.
+The exact meaning, units and allowed values and ranges for the data can be taken from the Matter Application Specification document.
+When commands are exposed as a "button" then the action can be triggered by just setting a boolean value to the state.
+But most commands require more data (these are "json" strings) and require that a JSON string with all command fields are provided.
+The exact definition of the command fields can be taken from the Matter Application Specification document.
+
+#### Using the System Cluster states (needs to be enabled!)
+Note: This is considered Professional Usage!
+
+In all normal end user cases, you should not need to use the System Cluster states.
+They are only needed for special cases and for debugging or to deeply explore the Matter cluster data.
+If you enable them, you will see a lot of additional states that are not needed for normal operation.
+Any changes to the writable states can break the functionality of the devices.
+So please only use them if you know what you are doing!
+
+### Using the Matter Bridges
+
+#### Recommendations
+* Not all ecosystems support all device types, and sometimes ecosystems react strangely when you add a device type they do not support. So please check the ecosystem documentation for the supported device types, if available or try it out. We try to collect the details in the [Supported ioBroker devices](#supported-iobroker-device-types) section. Please report any new information as an issue or PR.
+* If you plan to use bridges with many devices, so please consider commissioning the bridge initially with just some added devices and then add more overtime. This can help to avoid issues with the ecosystems and also could be a better experience for you. 
+
+### Using the Matter Devices
+TBD
+
+## Troubleshooting
+* On Linux especially see https://github.com/project-chip/matter.js/blob/main/docs/TROUBLESHOOTING.md
+
+### Troubleshooting for Devices and Bridges
+* With Alexa only the Default bridge can be used on a host. Multiple Bridges to use with Alexa are only possible on different hosts.
+* When an Ecosystem shows the device as disconnected, especially after an adapter restart, then this usually means that the controller has not yet reconnected to the device. This can take some time. If it does not reconnect after a few minutes, then please check the connection information in the UI. If an ecosystem is not connecting at all, please check logs and potentially debug logs and open an issue.
+
+### Troubleshooting for the Controller
+
+
+## How to report issues
+* Please check [Prerequisites to use this adapter](#prerequisites-to-use-this-adapter) and [Troubleshooting](#troubleshooting) first
+* Check that you are using the latest version available - or if not, if the changelog for the versions since your version contains information about your issue. Then try updating first, please.
+* Check existing open GitHub issues. If yours is also listed, there vote for it by adding a thumbs up on the first comment. This helps to prioritize the issues. "Me Too" posts are not needed.
+* Create a GitHub issue if your issue is not existing
+* Turn on Debug logs for the matter instance, and additionally "Matter Debug" logs on the main page of the adapter settings. Include the logs (as a Text file please, Logfile location usually `/opt/iobroker/logs/...`) as text file attachment in your issue report. Please do not cut only the error but also add some minutes of log before and after the error to get some more context. Please also include information on what exactly is seen there, what was done and such. The more context you can provide, the better.
