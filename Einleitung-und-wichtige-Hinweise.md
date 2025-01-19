@@ -57,23 +57,23 @@ Die folgenden Systeme funktionieren aktuell **nicht** als Controller um iobroker
   * Stellen vor allem sicher, dass **keine** VLANs verwendet werden, da UDP normalerweise nicht zwischen VLANs geroutet werden! Oder finden heraus, wie der Router konfigurieren werden muss, dass er dies zulässt (Fritz Box! funktioniert damit nicht!)
   * Wenn ioBroker in einem Docker-Container verwendet wird, stelle sicher, dass der **Host-Modus** verwendet wird, damit UDP-Pakete zwischen den Containern und dem Host fließen können. Der Bridged-Netzwerkmodus funktioniert nicht mit UDP-Paketen!
 
-### Prerequisites to Expose ioBroker devices as Matter Bridges or Devices
-Important: In order to expose more than 5 Bridged devices or to expose additional separate Devices or Bridges, you need to have a Matter Pro Account with an active Assistant or Remote Control License and enter this into the adapter configuration! Please support our team with the efforts we invest in Matter with this. Controller usage is not limited by this.
+### Voraussetzungen für die Bereitstellung von ioBroker-Geräten als Matter Bridges oder Geräte
+Wichtig: Um mehr als 5 Bridged Devices oder zusätzliche separate Devices oder Bridges anlegen zu können, müuss eine ioBroker Assistenten- oder FernzugriffsLizenz vorhanden sein und die Zugangsdaten müssen in den Einstellungen vom Matter Adapter eintragen sein! Mit dem Erwerb einer Lizenz unterstütz du das ioBroker Team bei der Weiterentwicklung von ioBroker und Matter. Die Matter Controller-Nutzung ist nicht eingeschränkt.
 
-* The Bridges and devices that the ioBroker Adapter exposes are not officially certified by the Matter organization. This means they only work in Ecosystems that allow this.
-  * For Google additional steps might be needed - see https://github.com/project-chip/matter.js/blob/main/docs/ECOSYSTEMS.md#google-home-ecosystem
-  * **Aqara Hub M3** and **Yandex** are currently (as of November 2024) not allow "uncertified devices" to be paired!
-* Each Ecosystem has different limits about devices per Bridge and such. So if a high number of devices (there are test results up to 64 which should work at least in Apple, Google and - a bit wonky - Amazon) one bridge makes issues. please try splitting it up to multiple bridges. I would also be happy to find out the practical limits, so please report your experiences.
-* For Alexa, currently, only the "Default Bridge" can be used on a host. Multiple Bridges to use with Alexa are only possible on different hosts.
+* Die Bridges und Geräte, die der ioBroker Adapter zur Verfügung stellt, sind nicht offiziell von der Matter Organisation zertifiziert. Dies bedeutet, dass sie nur in Ökosystemen funktionieren, die es erlauben eine Verbindung mit nicht zertifizierten Geräten herzustellen.
+  * Für Google können zusätzliche Schritte notwendig sein - siehe https://github.com/project-chip/matter.js/blob/main/docs/ECOSYSTEMS.md#google-home-ecosystem
+  **Aqara Hub M3** und **Yandex** erlauben derzeit (ab November 2024) keine Kopplung von „nicht zertifizierten Geräten“!
+* Jedes Ökosystem hat unterschiedliche Grenzwerte für Geräte pro Bridge und dergleichen. Wenn also eine große Anzahl von Geräten (es gibt Testergebnisse bis zu 64, die zumindest bei Apple, Google und - etwas seltsam - Amazon funktionieren sollten) in einer Bridge zu Problemen führt, versuche bitte, sie auf mehrere Bridges aufzuteilen. 
+* Für Alexa kann derzeit nur die „Default Bridge“ auf einem Host verwendet werden. Mehrere Bridges zur Verwendung mit Alexa sind nur auf verschiedenen Hosts möglich.
 
-### Prerequisites to use Matter devices in ioBroker (aka "Matter Controller")
-* If you plan to use Thread-based devices (check the package for information), you need to have a Thread Border Router (TBR) in your network. Check https://github.com/project-chip/matter.js/blob/main/docs/ECOSYSTEMS.md for more information about the ecosystems and their Thread support. More information on Thread and also on how to add an own TBR can be found at https://github.com/project-chip/matter.js/blob/main/docs/USAGE_THREAD.md
-* If you run on Linux and plan to use Thread-based devices and have issues connecting to them, please refer to https://github.com/project-chip/matter.js/blob/main/docs/TROUBLESHOOTING.md#ipv6-linux-system-details for instructions how to tweak the IPv6 configuration on your Linux system.
-* Initial commissioning of devices is possible with the "ioBroker Visu App" which uses the BLE of your mobile device and is the most convenient way. You can also use the BLE of your ioBroker host, but then the device also needs to be in BLE range of your host. When using the App you need an ioBroker Pro Account with an active Assistant or Remote Control License.
+### Voraussetzungen für die Verwendung von Matter-Geräten in ioBroker (auch bekannt als „Matter Controller“)
+* Wenn Matter Thread basierte Geräte mit dem ioBroker Matter Controller verunden werden sollen, wird ein ein Thread Border Router (TBR) im Netzwerk benötigt. Unter https://github.com/project-chip/matter.js/blob/main/docs/ECOSYSTEMS.md stehen weitere Informationen über die Ökosysteme und deren Thread-Unterstützung zur Verfügung. Weitere Informationen über Thread und auch darüber, wie ein eigenen TBR hinzugefügt werden kann, sind unter https://github.com/project-chip/matter.js/blob/main/docs/USAGE_THREAD.md dokumentiert.
+* Wenn ioBroker auf einem linuxbasierten Betriebssystem installiert ist und es Verbindungsprobleme mit Thread-basierte Matter Geräten gibt, optimiert bitte die IP-v6 Konfiguration mittels der Anleitung unter https://github.com/project-chip/matter.js/blob/main/docs/TROUBLESHOOTING.md#ipv6-linux-system-details 
+* Am einfachsten ist die Erstinbetriebnahme von Matter Geräten mit der „ioBroker Visu App“ möglich, welche das Bluetooth Low Energy (BLE) des Mobilgeräts nutzt. Alternativ kann auch das BLE Ihres ioBroker-Hosts verwendet werden, hier muss sich aber das Matter Gerät in der BLE-Reichweite des ioBroker Hosts befinden. Für die Nutzung der ioBroker Visu-App wird ein ioBroker Pro Account mit einer aktiven ioBroker Assistenten- oder Fernsteuerungslizenz benötigt.
 
-## Supported devices
+## Unterstützte Matter Geräte
 
-### Supported ioBroker device types
+### Unterstützte ioBroker Geräte Typen, welche als Matter Gerät anderen Matter Ökosystemen bereit gestellt werden können
 
 | ioBroker Device Type | Mapped to Matter Device Type | Comments                                                                                                                            |
 |----------------------|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
@@ -92,9 +92,9 @@ Important: In order to expose more than 5 Bridged devices or to expose additiona
 | Temperature          | Temperature Sensor           |                                                                                                                                     |
 | Window               | Contact Sensor               |                                                                                                                                     |
 
-... more to come
+... weitere Gerätetypen werden folgen
 
-### Supported Matter device types
+### Unterstützte Matter Gerätetypen, welche mit dem ioBroker Matter Controller verbunden werden könnnen
 
 | Matter Device Type                   | Mapped to ioBroker Device Type                    |
 |--------------------------------------|---------------------------------------------------|
@@ -118,7 +118,7 @@ Important: In order to expose more than 5 Bridged devices or to expose additiona
 | Water Leak Detector                  | Flood Alarm                                       |
 | Window Covering                      | Blind or BlindButtons based on supported features |
 
-... more to come
+... weitere Gerätetypen werden folgen
 
 
 
