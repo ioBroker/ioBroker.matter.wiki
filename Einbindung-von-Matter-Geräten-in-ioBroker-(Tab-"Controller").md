@@ -70,8 +70,17 @@ The exposed functionality is limited to what ioBroker defines for the device typ
 
 If you need more granularity and access to device-specific functionality or settings, you can enable the "Application Cluster states" for this node or device to gain access (see below).
 
-#### Using the Application Cluster states (needs to be enabled!)
-Note: This is considered Advanced Usage!
+
+Dies ist der Standardmodus für alle unterstützten Gerätetypen, zu denen ioBroker einen passenden eigenen Gerätetyp hat.
+In diesem Fall ist die Funktionalität abstrahiert, wie sie in ioBroker definiert ist und wie sie für viele andere Adapterzustände abgebildet wird.
+Die exponierte Funktionalität ist auf das beschränkt, was ioBroker für den Gerätetyp definiert und sollte alle normalen Operationen ermöglichen.
+
+Wenn Sie mehr Granularität und Zugriff auf gerätespezifische Funktionen oder Einstellungen benötigen, können Sie die „Application Cluster States“ für diesen Knoten oder dieses Gerät aktivieren, um Zugriff zu erhalten (siehe unten).
+
+
+
+#### Verwendung der "Application Cluster states" (müssen seperat aktiviert werden!)
+Hinweis: Nur für fortgeschrittene Anwender!
 
 Sometimes it might be handy to also see more internal details of the device or to access more specific functionality of the device.
 In this case, you can enable the "Application Cluster states" for the node or device.
@@ -84,8 +93,8 @@ When commands are exposed as a "button" then the action can be triggered by just
 But most commands require more data (these are "json" strings) and require that a JSON string with all command fields are provided.
 The exact definition of the command fields can be taken from the Matter Application Specification document.
 
-#### Using the System Cluster states (needs to be enabled!)
-Note: This is considered Professional Usage!
+#### Verwendung der "System Cluster states" (müssen seperat aktiviert werden!)
+Hinweis: Nur für Experten!
 
 In all normal end user cases, you should not need to use the System Cluster states.
 They are only needed for special cases and for debugging or to deeply explore the Matter cluster data.
