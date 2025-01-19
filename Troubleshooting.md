@@ -1,4 +1,4 @@
-# Troubleshooting
+
 * On Linux especially see https://github.com/project-chip/matter.js/blob/main/docs/TROUBLESHOOTING.md
 
 # Troubleshooting for Devices and Bridges
