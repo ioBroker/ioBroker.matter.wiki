@@ -1,3 +1,7 @@
+> [!IMPORTANT]  
+> The english version of the wiki is not set up yet . This is a collection of already existing information.
+
+
 ## Important Information (READ FIRST!)
 * **Not installable via GitHub**: This adapter can only be installed via npm.
 * **Never delete partial matter instance objects or object trees!** The configuration for this adapter is **not** contained in just one central object like in other ore simple adapters. This means that deleting instance objects or object trees can lead to a broken configuration, and you might need to reconfigure the adapter from scratch.
