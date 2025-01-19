@@ -42,3 +42,53 @@ Der Kopplungscode / QR Code, welcher auf dem Matter Gerät aufgedruckt ist, kann
 * Wähle "Kopplungscode verwenden" oder "Per QR-Code teilen"
 * Kopplungscode oder QR-Code im ioBroker Matter Controller Popup eingeben
 * Das Matter Gerät wird jetzt im ioBroker Matter Controller hinzugefügt und als Node + Device angezeigt
+
+
+
+## Usage information
+TBD
+
+### Wording: Node vs Device
+TBD
+
+### Using the Matter Controller
+TBD
+
+#### Pairing nodes
+TBD
+
+#### Overview of the nodes and devices (UI)
+TBD
+
+#### Overview of the devices (Objects)
+TBD
+
+#### Using the devices (ioBroker Device compatible states)
+This is the default mode for all supported device types where ioBroker has a matching own device type.
+In this case, the functionality is conveniently abstracted as defined in ioBroker and how it is mapped for many other adapter states.
+The exposed functionality is limited to what ioBroker defines for the device type and should allow all normal operations.
+
+If you need more granularity and access to device-specific functionality or settings, you can enable the "Application Cluster states" for this node or device to gain access (see below).
+
+#### Using the Application Cluster states (needs to be enabled!)
+Note: This is considered Advanced Usage!
+
+Sometimes it might be handy to also see more internal details of the device or to access more specific functionality of the device.
+In this case, you can enable the "Application Cluster states" for the node or device.
+This, e.g., allows setting the sensitivity for a motion sensor.
+When enabled for a node (valid then for all devices exposed by the node) or a device, you will see a lot of additional states in an object's folder `data`. 
+
+The details are structured by the application cluster and separated in attributes (data states) and commands.
+The exact meaning, units and allowed values and ranges for the data can be taken from the Matter Application Specification document.
+When commands are exposed as a "button" then the action can be triggered by just setting a boolean value to the state.
+But most commands require more data (these are "json" strings) and require that a JSON string with all command fields are provided.
+The exact definition of the command fields can be taken from the Matter Application Specification document.
+
+#### Using the System Cluster states (needs to be enabled!)
+Note: This is considered Professional Usage!
+
+In all normal end user cases, you should not need to use the System Cluster states.
+They are only needed for special cases and for debugging or to deeply explore the Matter cluster data.
+If you enable them, you will see a lot of additional states that are not needed for normal operation.
+Any changes to the writable states can break the functionality of the devices.
+So please only use them if you know what you are doing!
