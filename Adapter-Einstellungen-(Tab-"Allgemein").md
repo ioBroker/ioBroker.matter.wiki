@@ -19,7 +19,7 @@ Ist ein Matter-Gerät mit einem Matter Ökosystem verbunden sowie mit dem ioBrok
 
 
 # Cloud-Konto
-Die Anwendungsfälle, wann eine ioBroker Assistenzlizen benötigt wird sind hier https://github.com/ioBroker/ioBroker.matter/wiki/Einleitung#iobroker aufgelistet
+Die Anwendungsfälle, wann eine ioBroker Assistenzlizen benötigt wird sind [hier](https://github.com/ioBroker/ioBroker.matter/wiki/Einleitung-und-wichtige-Hinweise#iobroker) aufgelistet
 
 
 # Protokollierung
