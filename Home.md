@@ -41,3 +41,5 @@ Eine Aktualisierung der Objekte / States bitte bei gestopptem Matter Adapter dur
 * Danach alias.0.Test-Devices importieren: 
 [alias.0.Test-Devices_20241227.json](https://github.com/user-attachments/files/18260830/alias.0.Test-Devices_20241227.json)
 
+
+
