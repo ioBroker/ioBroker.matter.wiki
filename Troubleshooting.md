@@ -64,3 +64,16 @@ sysctl -n net.ipv6.conf.wlp0s20f3.accept_ra_rt_info_max_plen
 64
 
 Ich sehe schon, das die Einträge nicht konsistent sind, habe aber immer mal wieder eine Einstellung geändert->reboot->Test, so läuft es jetzt aber.
+
+
+
+# Unterschiedliches Verhalten in den Ökosystemen
+In diesem Abschnitt wird gesammelt an welchen Stellen sich die verschiedenen Ökoysteme unterschiedlich verhalten
+
+
+### Temperatur
+* Google: Der Temperaturwert wird in der App auf 0.5° gerundet angezeigt
+
+### Water leak Sensor
+* Google: Nicht unterstützt
+* Amazon: Nicht unterstützt
