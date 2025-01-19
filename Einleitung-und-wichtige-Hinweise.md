@@ -5,7 +5,7 @@ Mit dem ioBroker Matter Adapter ist es möglich folgende Anwendungsfälle abzubi
 * ioBroker stellt auf Basis von ioBroker-Geräten / ioBroker-States einzelne virtuelle Matter Geräte zur Verfügung, welche an einem Matter-kompatiblen Ökosystem angelernt werden können (Für Amazon Alexa sind zur Zeit nur Bridges möglich)
 
 > [!IMPORTANT]  
-> ## Wichtige Hinweise (Bitte dringend beachten)
+> # Wichtige Hinweise (Bitte dringend beachten)
 
 * **Der Adapter kann NICHT via GitHub installiert werden**: Der Adapter muss über das ioBroker Repository (stable bzw. latest) installiert werden
 * **Die Konfiguration für diesen Adapter ist **nicht** in nur einem zentralen Objekt enthalten**, wie in anderen einfachen Adaptern. Das bedeutet, dass das Löschen von Instanzobjekten oder Objektbäumen zu einer fehlerhaften Konfiguration führen kann, und das der Adapter möglicherweise von Grund auf neu konfiguriert werden muss.
@@ -49,7 +49,76 @@ Die folgenden Systeme funktionieren aktuell **nicht** als Controller um iobroker
   * iot Adapter: v3.4.4
 
 
+# Allgemeine Vorraussetzungen
+* One instance of the adapter is bound to one host (aka IP). Multiple instances require a multi-host setup.
+* Make sure IPv6 is enabled in your network and the host you use this adapter on has an IPv6 address
+  * If you use LXC containers in Proxmox, this is like **not** given because Proxmox hosts are normally not configured for IPv6! A solution you can try is described in the [Wiki](https://github.com/ioBroker/ioBroker.matter/wiki/Troubleshooting)
+* Make sure that UDP packages can flow between the devices, your mobile app, the hubs and the host you use this adapter on!
+  * Mainly make sure to **not** use VLANs, because UDP is usually not routed between VLANs! Or find out how to configure your router to allow this (Fritz Box! does not work with this!)
+  * If you use Docker containers, make sure to use **Host Mode** to allow UDP packages to flow between the containers and the host. Bridged network mode does not work with UDP packages!
 
+### Prerequisites to Expose ioBroker devices as Matter Bridges or Devices
+Important: In order to expose more than 5 Bridged devices or to expose additional separate Devices or Bridges, you need to have a Matter Pro Account with an active Assistant or Remote Control License and enter this into the adapter configuration! Please support our team with the efforts we invest in Matter with this. Controller usage is not limited by this.
+
+* The Bridges and devices that the ioBroker Adapter exposes are not officially certified by the Matter organization. This means they only work in Ecosystems that allow this.
+  * For Google additional steps might be needed - see https://github.com/project-chip/matter.js/blob/main/docs/ECOSYSTEMS.md#google-home-ecosystem
+  * **Aqara Hub M3** and **Yandex** are currently (as of November 2024) not allow "uncertified devices" to be paired!
+* Each Ecosystem has different limits about devices per Bridge and such. So if a high number of devices (there are test results up to 64 which should work at least in Apple, Google and - a bit wonky - Amazon) one bridge makes issues. please try splitting it up to multiple bridges. I would also be happy to find out the practical limits, so please report your experiences.
+* For Alexa, currently, only the "Default Bridge" can be used on a host. Multiple Bridges to use with Alexa are only possible on different hosts.
+
+### Prerequisites to use Matter devices in ioBroker (aka "Matter Controller")
+* If you plan to use Thread-based devices (check the package for information), you need to have a Thread Border Router (TBR) in your network. Check https://github.com/project-chip/matter.js/blob/main/docs/ECOSYSTEMS.md for more information about the ecosystems and their Thread support. More information on Thread and also on how to add an own TBR can be found at https://github.com/project-chip/matter.js/blob/main/docs/USAGE_THREAD.md
+* If you run on Linux and plan to use Thread-based devices and have issues connecting to them, please refer to https://github.com/project-chip/matter.js/blob/main/docs/TROUBLESHOOTING.md#ipv6-linux-system-details for instructions how to tweak the IPv6 configuration on your Linux system.
+* Initial commissioning of devices is possible with the "ioBroker Visu App" which uses the BLE of your mobile device and is the most convenient way. You can also use the BLE of your ioBroker host, but then the device also needs to be in BLE range of your host. When using the App you need an ioBroker Pro Account with an active Assistant or Remote Control License.
+
+## Supported devices
+
+### Supported ioBroker device types
+
+| ioBroker Device Type | Mapped to Matter Device Type | Comments                                                                                                                            |
+|----------------------|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
+| Button               | GenericSwitch                | Reports multi-presses when the time between single presses is maximum 300ms.                                                        |
+| ButtonSensor         | GenericSwitch                | Reports multi-presses when the time between single presses is maximum 300ms. Reports Long-presses when the PRESS_LONG state is used |
+| Ct                   | Color Temperature Light      |                                                                                                                                     |
+| Dimmer               | Dimmable Light               |                                                                                                                                     |
+| Door                 | Contact Sensor               |                                                                                                                                     |
+| Flood Alarm          | Water Leak Detector          |                                                                                                                                     |
+| Humidity             | Humidity Sensor              |                                                                                                                                     |
+| Illuminance          | Illuminance Sensor           |                                                                                                                                     |
+| Light                | OnOff Light                  |                                                                                                                                     |
+| Lock                 | Door Lock                    |                                                                                                                                     |
+| Motion               | Occupancy Sensor             |                                                                                                                                     |
+| Socket               | OnOff PlugIn                 |                                                                                                                                     |
+| Temperature          | Temperature Sensor           |                                                                                                                                     |
+| Window               | Contact Sensor               |                                                                                                                                     |
+
+... more to come
+
+### Supported Matter device types
+
+| Matter Device Type                   | Mapped to ioBroker Device Type                    |
+|--------------------------------------|---------------------------------------------------|
+| Color Temperature Light              | Ct                                                |
+| Contact Sensor                       | Window                                            |
+| Dimmable Light                       | Dimmer                                            |
+| Dimmable PlugIn Unit                 | Dimmer                                            |
+| Door Lock                            | Lock                                              |
+| Energy Sensor                        | Light with only energy states                     |
+| Extended Color Light                 | Hue or Cie based on supported features            |
+| Generic Switch (as Latching Switch)  | Socket (state ACTUAL only)                        |
+| Generic Switch (as Momentary Switch) | ButtonSensor                                      |
+| Humidity Sensor                      | Humidity                                          |
+| Illuminance Sensor                   | Illuminance                                       |
+| Occupancy Sensor                     | Motion                                            |
+| OnOff Light                          | Light                                             |
+| OnOff PlugIn Unit                    | Socket                                            |
+| Speaker                              | Volume                                            |
+| Temperature Sensor                   | Temperature                                       |
+| Thermostat                           | Thermostat                                        |
+| Water Leak Detector                  | Flood Alarm                                       |
+| Window Covering                      | Blind or BlindButtons based on supported features |
+
+... more to come
 
 
 
