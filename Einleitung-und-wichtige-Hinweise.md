@@ -7,7 +7,7 @@ Mit dem ioBroker Matter Adapter ist es möglich folgende Anwendungsfälle abzubi
 > [!IMPORTANT]  
 > ## Wichtige Hinweise (Bitte dringend beachten)
 
-* **Der Adapter kann NICHT via GitHub installiert werden**: Der Adapter muss über das ioBroker Repository (stable/latest(npm)) installiert werden
+* **Der Adapter kann NICHT via GitHub installiert werden**: Der Adapter muss über das ioBroker Repository (stable bzw. latest) installiert werden
 * **Die Konfiguration für diesen Adapter ist **nicht** in nur einem zentralen Objekt enthalten**, wie in anderen einfachen Adaptern. Das bedeutet, dass das Löschen von Instanzobjekten oder Objektbäumen zu einer fehlerhaften Konfiguration führen kann, und das der Adapter möglicherweise von Grund auf neu konfiguriert werden muss.
 * **Installieren den Adapter niemals neu, indem nur die Instanz gelöscht und wieder neu hinzugefügt wird**, wenn verbundene Geräte (z. B. auf Controller) oder verbundene Controller (z. B. auf Bridges) erhalten bleiben sollen. Wenn die Instanz gelöscht wird, werden alle verbundenen Geräte gelöscht und müssen erneut verbunden werden.
 * **Verwende ein ioBroker-Backup, um die Matter Konfiguration zu sichern** und um die Matter Konfiguration wieder herzustellen. Falls eine Sicherung der Matter Konfiguration ohne Backup erstellt werden soll, muss der gesamten Objektbaum der Adapterinstanz (z.B. `matter.0`) exportiert und bei Bedarf wieder importiert werden. Dies kann eine große Anzahl von Objekten sein, abhängig von der Anzahl der Geräte und Controllern, die verbunden waren.
