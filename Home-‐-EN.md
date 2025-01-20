@@ -62,6 +62,7 @@ Important: In order to expose more than 5 Bridged devices or to expose additiona
 | Rgb, RgbSingle, RgbwSingle | Extended Color Light (Hue/Saturation) | |
 | Socket               | OnOff PlugIn                 |                                                                                                                                     |
 | Temperature          | Temperature Sensor           |                                                                                                                                     |
+| Thermostat           | Thermostat | |   
 | Window               | Contact Sensor               |                                                                                                                                     |
 
 ... more to come
