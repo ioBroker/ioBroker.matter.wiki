@@ -44,17 +44,22 @@ Important: In order to expose more than 5 Bridged devices or to expose additiona
 
 | ioBroker Device Type | Mapped to Matter Device Type | Comments                                                                                                                            |
 |----------------------|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
+| Blind                | Window Covering              | When level states exists is mapped as position aware device, else not. |
+| BindButtons |        | Window Covering              | Normally mapped as non-position aware device |
 | Button               | GenericSwitch                | Reports multi-presses when the time between single presses is maximum 300ms.                                                        |
 | ButtonSensor         | GenericSwitch                | Reports multi-presses when the time between single presses is maximum 300ms. Reports Long-presses when the PRESS_LONG state is used |
+| Cie                  | Extended Color Light (XY)    | |
 | Ct                   | Color Temperature Light      |                                                                                                                                     |
 | Dimmer               | Dimmable Light               |                                                                                                                                     |
 | Door                 | Contact Sensor               |                                                                                                                                     |
 | Flood Alarm          | Water Leak Detector          |                                                                                                                                     |
+| Hue                  | Extended Color Light (Hue/Saturation) | |
 | Humidity             | Humidity Sensor              |                                                                                                                                     |
 | Illuminance          | Illuminance Sensor           |                                                                                                                                     |
 | Light                | OnOff Light                  |                                                                                                                                     |
 | Lock                 | Door Lock                    |                                                                                                                                     |
 | Motion               | Occupancy Sensor             |                                                                                                                                     |
+| Rgb, RgbSingle, RgbwSingle | Extended Color Light (Hue/Saturation) | |
 | Socket               | OnOff PlugIn                 |                                                                                                                                     |
 | Temperature          | Temperature Sensor           |                                                                                                                                     |
 | Window               | Contact Sensor               |                                                                                                                                     |
