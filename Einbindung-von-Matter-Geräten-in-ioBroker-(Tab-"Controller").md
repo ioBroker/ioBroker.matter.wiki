@@ -43,6 +43,48 @@ Der Kopplungscode / QR Code, welcher auf dem Matter Gerät aufgedruckt ist, kann
 * Kopplungscode oder QR-Code im ioBroker Matter Controller Popup eingeben
 * Das Matter Gerät wird jetzt im ioBroker Matter Controller hinzugefügt und als Node + Device angezeigt
 
+# Einstellungen / Informationen eines Nodes und xxx
+
+## Icon Zahnrad - "Dieses Gerät konfigurieren"
+Wenn diese Optionen aktiviert werden, werden bei den objekten mehr states angelegt unter matter.0.controller.idxxx.GeraeteName.data bzw matter.0.controller.idxxx.RootNode-0
+Diese Option ist dann relevant, wenn Einstellungen geändert werden sollen, welche über die UI nicht konfiguriert werden können oder wenn es sich um nicht unterstützte Gerätetpyen handelt.
+
+
+### Verwendung der ioBroker Geräte kompatiblen States
+Dies ist der Standardmodus für alle unterstützten Gerätetypen, zu denen ioBroker einen passenden eigenen Gerätetyp hat.
+In diesem Fall ist die Funktionalität abstrahiert, wie sie in ioBroker definiert ist und wie sie für viele andere Adapterzustände abgebildet wird.
+Die abgebildete Funktionalität ist auf das beschränkt, was ioBroker für den Gerätetyp definiert und sollte alle normalen Operationen ermöglichen.
+
+Wenn zusätzliche gerätespezifische Funktionen oder Einstellungen benötigt werden, können diese durch das Freischalten der „Application Cluster States“ für diesen Knoten oder dieses Gerät zugänglich gemacht werden.
+
+
+
+### Verwendung der "Application Cluster states" (müssen seperat aktiviert werden!)
+Hinweis: Nur für fortgeschrittene Anwender!
+
+Manchmal kann es praktisch sein, auch weitere interne Details des Geräts zu sehen oder auf spezifische Funktionen des Geräts zuzugreifen.
+In diesem Fall können die „Application Cluster States“ für den Knoten oder das Gerät aktiviert werden.
+Dies ermöglicht z. B. die Einstellung der Empfindlichkeit eines Bewegungssensors.
+Wenn sie für einen Knoten (der dann für alle Geräte gilt, die von diesem Knoten ausgestellt werden) oder ein Gerät aktiviert sind, sehen Sie eine Menge zusätzlicher Zustände im Ordner `data` eines Objekts. 
+
+Die Details sind durch den Application Cluster strukturiert und in Attribute (Datenzustände) und Befehle unterteilt.
+Die genaue Bedeutung, die Einheiten und die zulässigen Werte und Bereiche für die Daten können dem Dokument „Matter Application Specification“ entnommen werden.
+Wenn Befehle als „Button“ dargestellt werden, kann die Aktion durch einfaches Setzen eines booleschen Wertes für den Status ausgelöst werden.
+Die meisten Befehle benötigen jedoch mehr Daten (diese sind „json“-Strings) und erfordern, dass ein JSON-String mit allen Befehlsfeldern bereitgestellt wird.
+Die genaue Definition der Befehlsfelder kann dem Dokument „Matter Application Specification“ entnommen werden.
+
+
+
+### Verwendung der "System Cluster states" (müssen seperat aktiviert werden!)
+Hinweis: Nur für Experten!
+In allen normalen Anwendungsfällen sollten die System-Cluster-States nicht verwenden müssen.
+Die System-Cluster-States werden nur in besonderen Fällen und zur Fehlersuche oder zur eingehenden Untersuchung der Matter-Cluster-Daten benötigt.
+Wenn diese States aktiviert werden, werden eine Menge zusätzlicher Zustände angezeigt, welche für den normalen Betrieb nicht benötigt werden.
+Jegliche Änderungen an den beschreibbaren Zuständen können die Funktionalität der Geräte beeinträchtigen.
+Verwenden diese States also nur, wenn du weißt, was du tust!
+
+
+
 
 
 ## Usage information
@@ -63,35 +105,4 @@ TBD
 #### Overview of the devices (Objects)
 TBD
 
-#### Verwendung der ioBroker Geräte kompatiblen States
-Dies ist der Standardmodus für alle unterstützten Gerätetypen, zu denen ioBroker einen passenden eigenen Gerätetyp hat.
-In diesem Fall ist die Funktionalität abstrahiert, wie sie in ioBroker definiert ist und wie sie für viele andere Adapterzustände abgebildet wird.
-Die abgebildete Funktionalität ist auf das beschränkt, was ioBroker für den Gerätetyp definiert und sollte alle normalen Operationen ermöglichen.
 
-Wenn zusätzliche gerätespezifische Funktionen oder Einstellungen benötigt werden, können diese durch das Freischalten der „Application Cluster States“ für diesen Knoten oder dieses Gerät zugänglich gemacht werden.
-
-
-
-#### Verwendung der "Application Cluster states" (müssen seperat aktiviert werden!)
-Hinweis: Nur für fortgeschrittene Anwender!
-
-Manchmal kann es praktisch sein, auch weitere interne Details des Geräts zu sehen oder auf spezifische Funktionen des Geräts zuzugreifen.
-In diesem Fall können die „Application Cluster States“ für den Knoten oder das Gerät aktiviert werden.
-Dies ermöglicht z. B. die Einstellung der Empfindlichkeit eines Bewegungssensors.
-Wenn sie für einen Knoten (der dann für alle Geräte gilt, die von diesem Knoten ausgestellt werden) oder ein Gerät aktiviert sind, sehen Sie eine Menge zusätzlicher Zustände im Ordner `data` eines Objekts. 
-
-Die Details sind durch den Application Cluster strukturiert und in Attribute (Datenzustände) und Befehle unterteilt.
-Die genaue Bedeutung, die Einheiten und die zulässigen Werte und Bereiche für die Daten können dem Dokument „Matter Application Specification“ entnommen werden.
-Wenn Befehle als „Button“ dargestellt werden, kann die Aktion durch einfaches Setzen eines booleschen Wertes für den Status ausgelöst werden.
-Die meisten Befehle benötigen jedoch mehr Daten (diese sind „json“-Strings) und erfordern, dass ein JSON-String mit allen Befehlsfeldern bereitgestellt wird.
-Die genaue Definition der Befehlsfelder kann dem Dokument „Matter Application Specification“ entnommen werden.
-
-
-
-#### Verwendung der "System Cluster states" (müssen seperat aktiviert werden!)
-Hinweis: Nur für Experten!
-In allen normalen Anwendungsfällen sollten die System-Cluster-States nicht verwenden müssen.
-Die System-Cluster-States werden nur in besonderen Fällen und zur Fehlersuche oder zur eingehenden Untersuchung der Matter-Cluster-Daten benötigt.
-Wenn diese States aktiviert werden, werden eine Menge zusätzlicher Zustände angezeigt, welche für den normalen Betrieb nicht benötigt werden.
-Jegliche Änderungen an den beschreibbaren Zuständen können die Funktionalität der Geräte beeinträchtigen.
-Verwenden diese States also nur, wenn du weißt, was du tust!
