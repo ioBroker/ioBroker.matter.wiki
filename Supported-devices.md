@@ -1,6 +1,4 @@
-## Supported devices
-
-### Supported ioBroker device types
+# Supported ioBroker device types
 
 | ioBroker Device Type | Mapped to Matter Device Type | Comments                                                                                                                            |
 |----------------------|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
@@ -27,7 +25,7 @@
 
 ... more to come
 
-### Supported Matter device types
+# Supported Matter device types
 
 | Matter Device Type                   | Mapped to ioBroker Device Type                    |
 |--------------------------------------|---------------------------------------------------|
