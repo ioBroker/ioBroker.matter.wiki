@@ -85,6 +85,7 @@ Important: In order to expose more than 5 Bridged devices or to expose additiona
 | Occupancy Sensor                     | Motion                                            |
 | OnOff Light                          | Light                                             |
 | OnOff PlugIn Unit                    | Socket                                            |
+| Smoke CO Alarm                       | FireAlarm (Smoke Alarm only)                      |
 | Speaker                              | Volume                                            |
 | Temperature Sensor                   | Temperature                                       |
 | Thermostat                           | Thermostat                                        |
