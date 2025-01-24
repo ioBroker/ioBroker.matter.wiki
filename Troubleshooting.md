@@ -77,3 +77,7 @@ In diesem Abschnitt wird gesammelt an welchen Stellen sich die verschiedenen Ök
 ### Water leak Sensor
 * Google: Nicht unterstützt
 * Amazon: Nicht unterstützt
+
+
+# Verbindungsprobleme
+* Nach einem Matter Adapter restart oder ioBroker Host reboot kann es bis zu 10 - 15 Minuten dauern bis sich alle Controller wieder neu verbunden haben
