@@ -27,6 +27,7 @@ Erfolgreich getestet mit Ubuntu 24.04, Debian 12 + Fritzbox 7530 mit DHCP + Defa
 
 
 ## IPV6 Kommunikation für Nutzung von Thread Geräten: 
+Die folgenden Einstellungen für den ioBroker Host können helfen, wenn es Probleme in der Kommunikation zu Thread Geräten über einen Matter Hub (z.B. von Google oder Apple) gibt.
 
 Bestimmt kann man das noch optimieren 😉
 Aktive Netwerkschnittstelle: wlp0s20f3
