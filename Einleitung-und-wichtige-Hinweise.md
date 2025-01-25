@@ -23,8 +23,7 @@ Mit dem ioBroker Matter Adapter ist es möglich folgende Anwendungsfälle abzubi
 * Tuya Smart (SmartLife) app - keine Zusatzhardware nötig, aber Logik benötigt das Handy
 * LG Thinq/TVs
 * Home Assistant (Software)
-* flic
-Wenn threadfähige Endgeräte eingebunden werden sollen, ist eine Hardware notwendig, welche einen Thread Boarder Router integriert hat.
+* Flic (Wenn threadfähige Endgeräte eingebunden werden sollen, ist eine Hardware notwendig, welche einen Thread Boarder Router integriert hat)
 <br><br>
 Ob eure Hardware geeignet ist, könnt ihr z.B. hier nachschauen: https://matter-smarthome.de/diese-geraete-produkte-sind-kompatibel-mit-matter/
 
