@@ -61,7 +61,7 @@ Wichtig: Um mehr als 5 Bridged Devices oder zusätzliche separate Devices oder B
 
 * Die Bridges und Geräte, die der ioBroker Adapter zur Verfügung stellt, sind nicht offiziell von der Matter Organisation zertifiziert. Dies bedeutet, dass sie nur in Ökosystemen funktionieren, die es erlauben eine Verbindung mit nicht zertifizierten Geräten herzustellen.
   * Für Google können zusätzliche Schritte notwendig sein - siehe https://github.com/project-chip/matter.js/blob/main/docs/ECOSYSTEMS.md#google-home-ecosystem
-  **Aqara Hub M3** und **Yandex** erlauben derzeit (ab November 2024) keine Kopplung von „nicht zertifizierten Geräten“!
+  * **Aqara Hub M3** und **Yandex** erlauben derzeit (ab November 2024) keine Kopplung von „nicht zertifizierten Geräten“!
 * Jedes Ökosystem hat unterschiedliche Grenzwerte für Geräte pro Bridge und dergleichen. Wenn also eine große Anzahl von Geräten (es gibt Testergebnisse bis zu 64, die zumindest bei Apple, Google und - etwas seltsam - Amazon funktionieren sollten) in einer Bridge zu Problemen führt, versuche bitte, sie auf mehrere Bridges aufzuteilen. 
 * Für Alexa kann derzeit nur die „Default Bridge“ auf einem Host verwendet werden. Mehrere Bridges zur Verwendung mit Alexa sind nur auf verschiedenen Hosts möglich.
 
