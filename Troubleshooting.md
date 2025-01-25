@@ -1,12 +1,7 @@
 
 * On Linux especially see https://github.com/project-chip/matter.js/blob/main/docs/TROUBLESHOOTING.md
 
-# Troubleshooting for Devices and Bridges
-* With Alexa only the Default bridge can be used on a host. Multiple Bridges to use with Alexa are only possible on different hosts.
-* When an Ecosystem shows the device as disconnected, especially after an adapter restart, then this usually means that the controller has not yet reconnected to the device. This can take some time. If it does not reconnect after a few minutes, then please check the connection information in the UI. If an ecosystem is not connecting at all, please check logs and potentially debug logs and open an issue.
 
-# Troubleshooting for the Controller
-tbd
 
 
 # Wie melde ich ein Problem / Bug?
@@ -17,10 +12,11 @@ tbd
 * Setze bei der Adapter Intanz das Loglevel auf "Debug" und aktiviere in den Einstellungen der Matter Instanz auf dem ersten Tab "Allgemein" die Option "Erweitertes Debug-Logging für das Matter-Protokoll aktivieren (nur sichtbar mit der Protokollebene „Debug“)". Hänge das Log (Logfile-Speicherort üblicherweise `/opt/iobroker/logs/...`) als Textdateianhang an das github issue. Stelle bitte nicht nur die eigentliche Fehlermeldeung zur Verfügung, sondern stelle auch einige Minuten des Protokolls vor und nach dem Fehler bereit, um mehr Kontext zu erhalten. Beschreibe im issue so ausführlich wie möglich, was gemacht wurde als der Fehler entstanden ist und wie sich der Fehler genau äußert. Je detaillierte das Problem beschrieben ist, desto besser kann es analysiert werden. 
 
 
+# Verbindungs- und Kommunikationsprobleme
+* Nach einem Matter Adapter restart oder ioBroker Host reboot kann es bis zu 10 - 15 Minuten dauern bis sich alle Controller wieder neu verbunden haben
 
-
-# IPv6 Konfiguration des ioBroker Host Systems
-## Proxmox LXC Container mit Ubuntu & Debian
+## IPv6 Konfiguration des ioBroker Host Systems
+### Proxmox LXC Container mit Ubuntu & Debian
 Um IPv6 für den ioBroker Matter Adapter verwenden zu können, muss im LXC Container in Proxmox die Option "SLAAC" aktiviert werden.
 
 Kurze Erklärung zum Thema SLAAC: https://www.elektronik-kompendium.de/sites/net/1902141.htm
@@ -32,7 +28,7 @@ Erfolgreich getestet mit Ubuntu 24.04, Debian 12 + Fritzbox 7530 mit DHCP + Defa
 
 
 
-# IPV6 Kommunikation für Nutzung von Thread Geräten: 
+## IPV6 Kommunikation für Nutzung von Thread Geräten: 
 
 Bestimmt kann man das noch optimieren 😉
 Aktive Netwerkschnittstelle: wlp0s20f3
@@ -80,5 +76,10 @@ In diesem Abschnitt wird gesammelt an welchen Stellen sich die verschiedenen Ök
 * Amazon: Nicht unterstützt
 
 
-# Verbindungsprobleme
-* Nach einem Matter Adapter restart oder ioBroker Host reboot kann es bis zu 10 - 15 Minuten dauern bis sich alle Controller wieder neu verbunden haben
+
+# Troubleshooting für Devices and Bridges
+* With Alexa only the Default bridge can be used on a host. Multiple Bridges to use with Alexa are only possible on different hosts.
+* When an Ecosystem shows the device as disconnected, especially after an adapter restart, then this usually means that the controller has not yet reconnected to the device. This can take some time. If it does not reconnect after a few minutes, then please check the connection information in the UI. If an ecosystem is not connecting at all, please check logs and potentially debug logs and open an issue.
+
+# Troubleshooting für den Matter Controller
+tbd
