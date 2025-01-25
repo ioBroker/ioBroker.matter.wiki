@@ -5,7 +5,7 @@ tbd
 
 
 # Wie melde ich ein Problem / Bug?
-* Bitte überprüfe zuerst [Voraussetzungen für die Verwendung dieses Adapters](#prerequisites-to-use-this-adapter) und [Fehlerbehebung](#troubleshooting)
+* Bitte überprüfe zuerst die Informationen auf der Seite [Einleitung und wichtige Hinweise](https://github.com/ioBroker/ioBroker.matter/wiki/Einleitung-und-wichtige-Hinweise) sowie die auf dieser Seite beschriebenen Hilfestellungen
 * Prüfe, ob die neueste verfügbare Version installiert ist - oder wenn nicht, ob das Changelog der neueren Versionen als die installierte das aktuelle Problem löst und aktualisiere den Adapter.
 * Überprüfe, ob es bestehende [offene GitHub issues](https://github.com/ioBroker/ioBroker.matter/issues) zu deinem Problem gibt. Wenn das Problem dort ebenfalls existiert, reagiere im ersten Beitrag mit einen "Daumen hoch". Dies hilft, die Probleme zu priorisieren. „Me Too"- Kommentare ohne zusätzliche Informationen sind nicht erforderlich.
 * Erstellen ein GitHub issue beim Adapter, wenn das Problem noch nicht existiert.
