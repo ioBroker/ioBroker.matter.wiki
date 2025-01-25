@@ -1,7 +1,6 @@
 # Einleitung
-
-tbd
-* On Linux especially see https://github.com/project-chip/matter.js/blob/main/docs/TROUBLESHOOTING.md
+Auf dieser Seite werden Hilfestellungen zu Problemen mit dem Matter Adapter / Matter Ökosystem gesammelt.
+Zusätzliche Hinweise sind auch auf der Seite [Troubleshooting Seite von matter.js](https://github.com/project-chip/matter.js/blob/main/docs/TROUBLESHOOTING.md) dokumentiert. Der ioBroker Matter Adapter basiert auf der  "matter.js" Bibliothek.
 
 
 # Wie melde ich ein Problem / Bug?
