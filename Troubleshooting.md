@@ -76,7 +76,12 @@ In diesem Abschnitt wird gesammelt an welchen Stellen sich die verschiedenen Ök
 * Google: Nicht unterstützt
 * Amazon: Nicht unterstützt
 
+## Rolläden / Blinds
+Der ioBroker Matter Adapter wird für Rolläden
+0% = Rolladen geschlossen/unten (kein Licht kommt durch)
+100% = Rolladen offen/oben (Licht kommt vollständig durch)
 
+Wenn eine andere Logik benötigt wird, dann erzeuge vom entsprechenden Datenpunkt ein Alias. Mit rechtsklick kann der Alias bearbeitet werden und dort kann die Konvertierungsfunktion dazu verwendet werden die Behanghöhe zu invertieren, z.B. anstatt "val" wird "100-val" verwendet. 
 
 # Troubleshooting für Devices and Bridges
 * Mit Alexa kann nur die Standard-Bridge auf einem Host verwendet werden. Mehrere Bridges zur Verwendung mit Alexa sind nur auf verschiedenen ioBroker Hosts möglich.
