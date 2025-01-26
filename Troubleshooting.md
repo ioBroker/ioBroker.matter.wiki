@@ -68,6 +68,9 @@ Ich sehe schon, das die Einträge nicht konsistent sind, habe aber immer mal wie
 # Unterschiedliches Verhalten in den Ökosystemen
 In diesem Abschnitt wird gesammelt an welchen Stellen sich die verschiedenen Ökoysteme unterschiedlich verhalten
 
+Generelle Informationen sind auch unter den folgenden Links zu finden:
+* https://github.com/project-chip/matter.js/blob/main/docs/ECOSYSTEMS.md#pairing-and-usage-information
+* https://github.com/project-chip/matter.js/blob/main/docs/TROUBLESHOOTING.md
 
 ### Temperatur
 * Google: Der Temperaturwert wird in der App auf 0.5° gerundet angezeigt
