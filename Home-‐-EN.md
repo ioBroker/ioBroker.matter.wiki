@@ -1,5 +1,5 @@
 > [!IMPORTANT]  
-> The english version of the wiki is not set up yet . This is a collection of already existing information.
+> The english version of the wiki is not set up yet . Please check the german version until the english version is ready. This is a collection of already existing information.
 
 
 ## Important Information (READ FIRST!)
