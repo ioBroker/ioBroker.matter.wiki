@@ -89,6 +89,9 @@ Wenn eine andere Logik benötigt wird, dann erzeuge vom entsprechenden Datenpunk
 * Wenn ein Ecosystem das Gerät als nicht verbunden anzeigt, insbesondere nach einem Neustart des Adapters, bedeutet dies in der Regel, dass der Controller sich noch nicht wieder mit dem Gerät verbunden hat. Dies kann einige Zeit dauern. Wenn die Verbindung nach ein paar Minuten nicht wiederhergestellt ist, überprüfe bitte die Verbindungsinformationen in der Benutzeroberfläche. Wenn ein Ökosystem überhaupt keine Verbindung herstellt, überprüfen bitte das ioBroker Log (ggf. Debug Loglevel aktivieren) und erstelle falls notwendig ein github issue.
 
 
+## Known Bugs
+* HUE Lampen lassen sich über die App des Matter Ökosystems aktuell nicht ein und ausschalten, da es einen Fehler beim "ON" State der Hue-Lampe im Alias gibt. Siehe https://github.com/ioBroker/ioBroker.devices/issues/363
+
 
 # Troubleshooting für den Matter Controller
 tbd
