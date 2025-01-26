@@ -4,4 +4,5 @@ Welcome to the ioBroker.matter wiki!
 
 # Beta Test
 
-Wiki Struktur siehe rechts
+* [Dokumentation 🇩🇪](Home) 
+* [Documentation 🇺🇸](Home-‐-EN)
