@@ -31,6 +31,16 @@ Die folgenden Systeme funktionieren aktuell **nicht** als Controller um iobroker
 * Aqara Hub M3
 * Yandex
 
+## Matter Thread Border Router
+Wenn Matter Geräte eingebunden werden sollen, welche Thread verwenden (Matter over Thread), dann muss ein Thread Border Router oder ein Open Thread Border Router (OTBR) vorhanden sein.
+
+Thread Border Router
+Auf dieser Seite erhaltet ihr eine Übersicht, welche Geräte als Border Router verwendet werden können https://matter-smarthome.de/en/overview-products-compatible-with-matter/ wenn der Filter "Border Routern" gesetzt ist
+
+Open Thread Border Router (OTBR)
+Siehe Kapitel [Open Thread Border Router](#open-thread-border-router-otbr)
+
+
 ## Netzwerk
 * Euer Netzwerk muss IPv6 aktiviert haben und keine VLANs oder Systeme haben die UDP Routing unterbinden! Das gilt vom Hub zu ioBroker Host zu Handy-Apps - also alle miteinander müssen im gleichen Netzsegment sein und IPv6 unterstützen. Ob Eure externe Internetanbindung IPv6 kann ist egal - es geht ausschliesslich um Euer internes Netzwerk.
 * Wer Docker nutzt muss aktuell den "Host" mode für Netzwerk nutzen - ebenfalls wegen UDP.
