@@ -71,4 +71,16 @@ Wichtig: Um mehr als 5 Bridged Devices oder zusätzliche separate Devices oder B
 * Am einfachsten ist die Erstinbetriebnahme von Matter Geräten mit der „ioBroker Visu App“ möglich, welche das Bluetooth Low Energy (BLE) des Mobilgeräts nutzt. Alternativ kann auch das BLE Ihres ioBroker-Hosts verwendet werden, hier muss sich aber das Matter Gerät in der BLE-Reichweite des ioBroker Hosts befinden. Für die Nutzung der ioBroker Visu-App wird ein ioBroker Pro Account mit einer aktiven ioBroker Assistenten- oder Fernsteuerungslizenz benötigt.
 
 
+## Open Thread Border Router (OTBR)
+Hinweis: Diese Kapitel ist noch eine lose Sammlung an Informationen und muss noch verfeinert werden
 
+### Hardware OTBR
+Verwendung des USB-Sticks https://www.adafruit.com/product/5199 und dort OpenThread Firmware drauf geflasht und dann in einer VM (geht auch mit nem eigenen Raspi oder so) OpenThread installiert.
+Anleitung dafür alles unter https://openthread.io/guides/border-router/raspberry-pi?hl=de
+
+Es gibt auch Geräte wie https://store-eu.gl-inet.com/de/products/gl-s20-iot-gateway-thread-border-router oder den GL-S200 die das "out of the box" machen aber mit Import und so halt bei etwas über 100 EUR landen dafür aber idealerweise direkt funktionieren.
+
+
+### Anlernen von Matter-over-Thread Geräte mit einem OTBR
+Aktuell ist die Verwendung von einem OTBR + ioBroker VISU App zum anlernen von Matter-over-Thread Geräten (noch) nicht möglich. In diesem Fall muss man die BLE Funktion im ioBroker Matter Controller (siehe Screenshot) / ioBroker Host verwenden und das Matter-over-Thread Gerät muss dann auch in der Nähe des ioBroker Hosts (der das BLE bereitstellt) sein.
+![grafik](https://github.com/user-attachments/assets/28cc5695-fa7d-47f6-8e18-7c62513d4ff4)
