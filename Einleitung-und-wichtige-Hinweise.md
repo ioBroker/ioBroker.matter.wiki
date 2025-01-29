@@ -75,7 +75,11 @@ Wichtig: Um mehr als 5 Bridged Devices oder zusätzliche separate Devices oder B
 Hinweis: Diese Kapitel ist noch eine lose Sammlung an Informationen und muss noch verfeinert werden
 
 ### Hardware OTBR
-Verwendung des USB-Sticks https://www.adafruit.com/product/5199 und dort OpenThread Firmware drauf geflasht und dann in einer VM (geht auch mit nem eigenen Raspi oder so) OpenThread installiert.
+Verwendung des USB-Sticks https://www.adafruit.com/product/5199 und dort OpenThread Firmware drauf geflasht.
+Die Firmware kann hier bezogen werden: https://developer.nordicsemi.com/nRF_Connect_SDK/doc/1.9.99-dev1/matter/openthread_rcp_nrf_dongle.html. Then flash the firmware to the USB stick (for the above USB stick you just to copy the file to the stick after plugging it with "reset" button pressed).
+
+
+Zusätzlich muss in einer VM (geht auch mit nem eigenen Raspi oder so) OpenThread installiert.
 Anleitung dafür alles unter https://openthread.io/guides/border-router/raspberry-pi?hl=de
 
 Es gibt auch Geräte wie https://store-eu.gl-inet.com/de/products/gl-s20-iot-gateway-thread-border-router oder den GL-S200 die das "out of the box" machen aber mit Import und so halt bei etwas über 100 EUR landen dafür aber idealerweise direkt funktionieren.
