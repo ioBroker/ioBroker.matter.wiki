@@ -15,32 +15,4 @@ Nicht alle Ökosysteme unterstützen alle Gerätetypen, und manchmal reagieren �
 
 Weiterhin wird die Bridge bzw die Geräte beim verbinden als "nicht zertifiziert" angezeigt und Ihr müsste ggf bestätigen das Ihr so ein Gerät pairen wollt. Dies geht - ausser wir investieren 30.000EUR und mehr - nicht so einfach zu ändern für uns als Open Source Projekt. Leider ist aus diesem grund auch ein Pairing der Bridges und Devices mit dem Aqara Hub M3 und Yandex Hubs nach aktuellem Kenntnisstand nicht möglich, was sich vielleicht irgendwann mal noch ändert, aber diese verbieten aktuell nicht zertifizierte Geräte. Falls das Pairing mit Google (vor allem unter Nutzung der iOs Google Home App) nicht funktioniert, so müssen in Eurem Google Developer Account ggf Freischaltungen vorgenommen werden. Informationen dazu im [Troubleshooting Guide](https://github.com/ioBroker/ioBroker.matter/wiki/Troubleshooting#unterschiedliches-verhalten-in-den-%C3%B6kosystemen).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# Tab Bridge
-
-* Wenn Bridges mit vielen Geräten verwenden werden sollen, so ziehe es bitte in Erwägung, die Bridge zunächst nur mit einigen hinzugefügten Geräten in Betrieb zu nehmen und dann im Laufe der Zeit weitere Geräte hinzuzufügen. Dies kann dazu beitragen, Probleme mit den Ökosystemen zu vermeiden 
-
-## Bekannte Einschränkungen
-* Die maximale Anzahl an Geräten die bei einer neu erstellten Bridge auf einmal hinzugefügt und mit Google Home verknüpft werden können beträgt 19 Geräte
-
-## Verwendung von Matter Bridges
-
-# Tab Geräte
-
-## Verwendung von Matter Geräten
-TBD
+![grafik](https://github.com/user-attachments/assets/67bcc10a-d923-439b-811e-ba192a2b738c)
