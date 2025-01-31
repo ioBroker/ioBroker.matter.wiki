@@ -1,4 +1,29 @@
-Hierunter kommen alle Infos, wie man ein Gerät auf den verschiedenen Plattform zur Kommisionierung freigibt (wenn bereits gepaired) oder ein Gerät grundlegend neu kommisioniert.
+Um Matter-fähige Geräte direkt in ioBroker einzubinden, deren Daten anzuzeigen und sie zu steuern, nutzt ihr ioBroker als sogenannten “Controller”. Der ioBroker-Host fungiert dann als Hub, der mit den Geräten über das Netzwerk kommuniziert. Die Geräte müssen einmalig mit ioBroker verknüpft werden.
+
+Dies erfolgt auf verschiedene Arten:
+
+* Wenn das Gerät breits im IP-Netzwerk ist (z.B. auch mit einem anderen Ökosystem verknüpft), kann es direkt über die Admin-Oberfläche des Adapters verknüpft werden. Im Controller-Tab können Geräte gesucht, QR-Codes gescannt oder Pairing-Codes eingegeben werden. Wichtig: Wenn das Gerät bereits mit einem anderen Ökosystem verknüpft ist, darf der originale QR-Code nicht verwendet werden. Das verknüpfte Ökosystem bietet normalerweise eine Option, einen neuen Pairing-Code zu generieren.
+
+* Wenn das Gerät noch nicht verknüpft ist und Thread oder Wifi nutzt, kann es über die ioBroker Visu-App via BLE verknüpft werden. Während dieses Vorgangs wird das Gerät mit Apple oder Google verknüpft und danach erhält der Matter-Adapter über die ioBroker-Cloud und den iot-Adapter alle Informationen, um das Gerät auch in ioBroker zu pairen.
+    
+* Falls BLE vom ioBroker-Host verfügbar ist und sich das Gerät in der Nähe des Hosts befindet, kann es auch direkt über den ioBroker-Host gepaired werden. Hierfür müssen ggf. WLAN- oder Thread-Daten in den Adapter-Einstellungen hinterlegt werden. Es gibt bei diesem Weg noch bekannte Probleme und wenn möglkich nutzt bitte die Visu-App.
+
+Nach erfolgreicher Verknüpfung wird das Gerät zusammen mit den angebotenen Funktionen angezeigt. Die Node-Kachel bietet alle allgemeinen Informationen und Funktionen, die “Gerätekacheln” (Cluster) enthalten spezifischere Informationen. Eine Node hat meist nur eine Funktionskachel, manchmal aber auch mehrere, je nach Hersteller. Über das “Info”-Symbol in der Kachel könnt ihr weitere Informationen abrufen und auch die States sehen, die zu ioBroker-Geräten gemappt wurden. Diese lassen sich teilweise auch steuern. Das gleiche findet ihr unter den Objekten in matter.X.controller.XXXXXXX.*.
+
+
+![grafik](https://github.com/user-attachments/assets/06248ef9-e6fb-4a2a-9e62-4ac655355063)
+
+
+Was die States und die Werte angeht gilt beim Controller:
+
+* Zum Steuern des Gerätes die Werte mit ack=false setzen wenn der State beschreibbar ist.
+* Der Adapter setzt die bestätigten Werte des Gerätes dann mit ack=true, wie es üblich ist.
+* Bei einigen Daten gibt es ggf einen zweiten State mit "ACTUAL" im Namen (zB "SET" und "ACTUAL" beim Thermostat für die Temperatur oder "SET" und "ON_ACTUAL" bei einem Licht). Der ACTUAL stellt den aktuellen Wert vom dar und ist nicht beschreibbar. Der "SET" ist beschreibbar um einen neuen Wert zu setzen, wird aber ggf nicht vom System "bestätigt".
+
+
+![grafik](https://github.com/user-attachments/assets/d1c73f09-cebc-4b49-ab2b-2ca962c58d26)
+
+
 
 
 # Unverknüpftes Matter Gerät mit ioBroker Matter Controller verbinden
@@ -43,7 +68,7 @@ Der Kopplungscode / QR Code, welcher auf dem Matter Gerät aufgedruckt ist, kann
 * Kopplungscode oder QR-Code im ioBroker Matter Controller Popup eingeben
 * Das Matter Gerät wird jetzt im ioBroker Matter Controller hinzugefügt und als Node + Device angezeigt
 
-# Einstellungen / Informationen eines Nodes und dessen Cluster
+# Einstellungen / Informationen eines Nodes und dessen Gerätekacheln (Cluster)
 ## Icon Schalter "Gerät deaktivieren" bei Nodes
 Wenn das Gerät deaktiviert ist, dann baut der ioBroker Matter Controller keine Verbindung zu diesem Matter Gerät auf. Das Pairing zwischen dem ioBroker Matter Controller und Matter Device bleibt weiterhin bestehen. Die Deaktivierung sorgt somit dafür, dass unnötiger zyklischer Traffic in der Matter Kommunikation eingespart wird. 
 Diese Option kann z.B. dazu verwendet werden, die Steckdose für die Weihnachtsbeleuchtung zu deaktivieren welche aktuell nicht gebraucht wird.
