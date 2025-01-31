@@ -43,7 +43,7 @@ Der Kopplungscode / QR Code, welcher auf dem Matter Gerät aufgedruckt ist, kann
 * Kopplungscode oder QR-Code im ioBroker Matter Controller Popup eingeben
 * Das Matter Gerät wird jetzt im ioBroker Matter Controller hinzugefügt und als Node + Device angezeigt
 
-# Einstellungen / Informationen eines Nodes und xxx
+# Einstellungen / Informationen eines Nodes und dessen Cluster
 ## Icon Schalter "Gerät deaktivieren" bei Nodes
 Wenn das Gerät deaktiviert ist, dann baut der ioBroker Matter Controller keine Verbindung zu diesem Matter Gerät auf. Das Pairing zwischen dem ioBroker Matter Controller und Matter Device bleibt weiterhin bestehen. Die Deaktivierung sorgt somit dafür, dass unnötiger zyklischer Traffic in der Matter Kommunikation eingespart wird. 
 Diese Option kann z.B. dazu verwendet werden, die Steckdose für die Weihnachtsbeleuchtung zu deaktivieren welche aktuell nicht gebraucht wird.
