@@ -6,7 +6,7 @@ Dies erfolgt auf verschiedene Arten:
 
 * Wenn das Gerät noch nicht verknüpft ist und Thread oder Wifi nutzt, kann es über die ioBroker Visu-App via BLE verknüpft werden. Während dieses Vorgangs wird das Gerät mit Apple oder Google verknüpft und danach erhält der Matter-Adapter über die ioBroker-Cloud und den iot-Adapter alle Informationen, um das Gerät auch in ioBroker zu pairen.
     
-* Falls BLE vom ioBroker-Host verfügbar ist und sich das Gerät in der Nähe des Hosts befindet, kann es auch direkt über den ioBroker-Host gepaired werden. Hierfür müssen ggf. WLAN- oder Thread-Daten in den Adapter-Einstellungen hinterlegt werden. Es gibt bei diesem Weg noch bekannte Probleme und wenn möglkich nutzt bitte die Visu-App.
+* Falls BLE von keinem anderen Adapter auf dem ioBroker-Host genutzt wird und sich das Gerät in der Nähe des Hosts befindet, kann es auch direkt über den ioBroker-Host gepaired werden. Hierfür müssen ggf. WLAN- oder Thread-Daten in den Adapter-Einstellungen hinterlegt werden. Es gibt bei diesem Weg noch bekannte Probleme und wenn möglkich nutzt bitte die Visu-App.
 
 Nach erfolgreicher Verknüpfung wird das Gerät zusammen mit den angebotenen Funktionen angezeigt. Die Node-Kachel bietet alle allgemeinen Informationen und Funktionen, die “Gerätekacheln” (Cluster) enthalten spezifischere Informationen. Eine Node hat meist nur eine Funktionskachel, manchmal aber auch mehrere, je nach Hersteller. Über das “Info”-Symbol in der Kachel könnt ihr weitere Informationen abrufen und auch die States sehen, die zu ioBroker-Geräten gemappt wurden. Diese lassen sich teilweise auch steuern. Das gleiche findet ihr unter den Objekten in matter.X.controller.XXXXXXX.*.
 
