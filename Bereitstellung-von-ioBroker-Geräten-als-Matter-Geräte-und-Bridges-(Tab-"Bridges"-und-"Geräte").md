@@ -23,7 +23,10 @@ Es gibt drei Verschiedene Möglichkeiten ein neues Gerät hinzuzufügen
 ![grafik](https://github.com/user-attachments/assets/4a392218-9766-4526-8d27-73b50a72b554)
 
 ## Gerät mit automatischer Erkennung hinzufügen
-Wenn das gesuchte Geärt nicht über die automatische Erkennung auf Basis der Raumzuordnung gefunden wird, dann wähle die Option "Gerät aus Kanal oder Gerät hinzufügen"
+> [!Note]
+> **Wenn das gesuchte Geärt nicht über die automatische Erkennung auf Basis der Raumzuordnung gefunden wird, dann wähle die Option "Gerät aus Kanal oder Gerät hinzufügen"**
+
+
 
 ## Gerät aus Kanal oder Gerät hinzufügen
 
