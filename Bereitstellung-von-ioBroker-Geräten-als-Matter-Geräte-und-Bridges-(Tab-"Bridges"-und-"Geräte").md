@@ -16,3 +16,15 @@ Nicht alle Ökosysteme unterstützen alle Gerätetypen, und manchmal reagieren �
 Weiterhin wird die Bridge bzw die Geräte beim verbinden als "nicht zertifiziert" angezeigt und Ihr müsste ggf bestätigen das Ihr so ein Gerät pairen wollt. Dies geht - ausser wir investieren 30.000EUR und mehr - nicht so einfach zu ändern für uns als Open Source Projekt. Leider ist aus diesem grund auch ein Pairing der Bridges und Devices mit dem Aqara Hub M3 und Yandex Hubs nach aktuellem Kenntnisstand nicht möglich, was sich vielleicht irgendwann mal noch ändert, aber diese verbieten aktuell nicht zertifizierte Geräte. Falls das Pairing mit Google (vor allem unter Nutzung der iOs Google Home App) nicht funktioniert, so müssen in Eurem Google Developer Account ggf Freischaltungen vorgenommen werden. Informationen dazu im [Troubleshooting Guide](https://github.com/ioBroker/ioBroker.matter/wiki/Troubleshooting#unterschiedliches-verhalten-in-den-%C3%B6kosystemen).
 
 ![grafik](https://github.com/user-attachments/assets/67bcc10a-d923-439b-811e-ba192a2b738c)
+
+
+# Geräte hinzufügen
+Es gibt drei Verschiedene Möglichkeiten ein neues Gerät hinzuzufügen
+![grafik](https://github.com/user-attachments/assets/4a392218-9766-4526-8d27-73b50a72b554)
+
+## Gerät mit automatischer Erkennung hinzufügen
+Wenn das gesuchte Geärt nicht über die automatische Erkennung auf Basis der Raumzuordnung gefunden wird, dann wähle die Option "Gerät aus Kanal oder Gerät hinzufügen"
+
+## Gerät aus Kanal oder Gerät hinzufügen
+
+## Gerät aus einem State hinzufügen
