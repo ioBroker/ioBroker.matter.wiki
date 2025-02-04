@@ -45,9 +45,20 @@ Anleitung
 
 
 # Geräte erkennen und koppeln
-Damit Geräte automatisch erkannt werden können, müssen folgende Bedingungen erfüllt sein:  
+![grafik](https://github.com/user-attachments/assets/21741226-4aa9-44b1-a1d8-23641e1498f7)
+
+Damit Geräte automatisch erkannt werden können, müssen folgende Bedingungen erfüllt sein: 
+ 
+Möglichkeit 1
 * Das Gerät muss erfolgreich mit dem Matter Ökosystem verbunden sein, z.B. Google Home, Alexa, Apple, ...
 * In der App des Matter Ökosystems muss der „Commission Modus“ für das Gerät geöffnet werden. Dies ist der Modus, wo der QR Code und Kopplungscode für das jeweilige Gerät angezeigt wird (siehe Beispielhaft der Abschnitt "Kopplungscode / QR Code ermitteln in Google Home")
+
+Möglichkeit 2
+* Das Gerät (z.B. eine Meross Steckdose) wurde erfolgreich über die  jeweilige Hersteller App (Meross App) mit dem eigenen Netzwerk (W-LAN, LAN) verbunden
+* Das Gerät ist noch mit keinem anderen Matter Ökosystem verbunden (z.B. Google Home, Alexa, Apple, ...)
+* Gerät erneut vom Strom trennen und erneut bestromen, damit sich das Gerät im Pairing Modus befindet. Dies ist notwendig da das Gerät sich in der Regel nur für zeitlich begrenzte Zeit im Matter Pairing Modus befindet
+* Suche nach dem Gerät über ioBroker Controller - Button "Geräte erkennen und koppeln" starten
+
 
 
 
