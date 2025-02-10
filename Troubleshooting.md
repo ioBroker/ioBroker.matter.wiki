@@ -94,7 +94,16 @@ sudo sysctl -n net.ipv6.conf.#######.accept_ra_rt_info_max_plen
 
 Ergebniss muss: 64
 
+------------------------------
+Sollte nach einem Reboot der wert bei accept_ra nicht "2" sein, kann es helfen, dieses in die
+/etc/network/interfaces
+zu schreiben:
+sudo nano /etc/networking/interfaces
 
+iface ###### inet6 auto
+      accept_ra 2
+
+------------------------------
 
 
 
