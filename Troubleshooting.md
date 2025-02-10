@@ -101,6 +101,7 @@ zu schreiben:
 sudo nano /etc/networking/interfaces
 
 iface ###### inet6 auto
+
       accept_ra 2
 
 ------------------------------
