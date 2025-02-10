@@ -48,11 +48,11 @@ folgendes ändern bzw. hinzufügen (##### entspricht den Namen der aktiven Netzw
 - net.ipv6.conf.########.accept_ra=1
 - net.ipv6.conf.########.accept_ra_rt_info_max_plen=64
 
-Ist eurer System mit wpa_supplicant konfiguriert, müsst ihr folgendes in die
+Ist eurer System mit wpa_supplicant (bei WLAN) bzw. Networkmanager konfiguriert, müsst ihr folgendes in die
 
 /etc/network/interfaces
 
-eintragen: (bei Konfiguration über networkmanager->?/IWCtl->siehe unten)
+eintragen: (bei Konfiguration über systemd->? / IWCtl (Wlan)->siehe unten)
 
 Konsole: sudo nano /etc/network/interfaces
 
