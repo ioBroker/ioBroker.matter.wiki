@@ -31,37 +31,56 @@ Eine weitere englischsprachige Anleitung ist hier: https://github.com/project-ch
 
 Die folgenden Einstellungen für den ioBroker Host können helfen, wenn es Probleme in der Kommunikation zu Thread Geräten über einen Matter Hub (z.B. von Google oder Apple) gibt.
 
-Bestimmt kann man das noch optimieren 😉
-Aktive Netwerkschnittstelle: wlp0s20f3
+Als erstes herausfinden, welches die aktive Netzwerkschnittstelle ist.
+Konsole: ip a
+![grafik](https://github.com/user-attachments/assets/b0bfa58e-a3e5-4c85-adf8-015dabb46964)
 
-/etc/sysctl.conf
+Im Beispiel ist jetzt die aktive Netwerkschnittstelle: wlxc83a35b56a45
+
+Terminal: sudo nano /etc/sysctl.conf
+folgendes ändern bzw. hinzufügen (##### entspricht den Namen der aktiven Netzwerkschnittstelle, also bitte entsprechend ersetzen)
 
 - net.ipv6.conf.all.forwarding=0
-- net.ipv6.conf.wlp0s20f3.forwarding=0
-- net.ipv6.conf.wlp0s20f3.accept_ra=1
-- net.ipv6.conf.wlp0s20f3.accept_ra_rt_info_max_plen=64
+- net.ipv6.conf.########.forwarding=0
+- net.ipv6.conf.########.accept_ra=1
+- net.ipv6.conf.########.accept_ra_rt_info_max_plen=64
 
+Ist eurer System mit wpa_supplicant konfiguriert, müsst ihr folgendes in die
 /etc/network/interfaces
+eintragen: (bei Konfiguration über networkmanager->?/IWCtl->siehe unten)
+Konsole: sudo nano /etc/network/interfaces
+folgendes ändern bzw. hinzufügen (##### entspricht den Namen der aktiven Netzwerkschnittstelle, also bitte entsprechend ersetzen)
 
-- iface wlp0s20f3 inet6 auto
+- iface ####### inet6 auto
 
-   --     accept_ra 2
+Ist eurer System mit IWCtl konfiguriert, müsst ihr folgendes in die
+/etc/iwd/main.conf
+eintragen:
+Konsole: sudo nano /etc/iwd/main.conf
+folgendes ändern bzw. hinzufügen:
 
-Kontrolle der Einstellungen: (sudo voranstellen)
+[Network]
+EnableIPv6=true
 
-sysctl -n net.ipv6.conf.wlp0s20f3.forwarding
 
-0
+reboot 
 
-sysctl -n net.ipv6.conf.wlp0s20f3.accept_ra
+danach die Kontrolle:
+(##### entspricht den Namen der aktiven Netzwerkschnittstelle, also bitte entsprechend ersetzen)
 
-2
+sudo sysctl -n net.ipv6.conf.########.forwarding
 
-sysctl -n net.ipv6.conf.wlp0s20f3.accept_ra_rt_info_max_plen
+Ergebniss muss: 0
 
-64
+sudo sysctl -n net.ipv6.conf.#######.accept_ra
 
-Zum Abschluss ein Reboot des ioBroker Host Systems durchführen, damit die Änderung vollständig übernommen werden
+Ergebniss muss: 2
+
+sudo sysctl -n net.ipv6.conf.#######.accept_ra_rt_info_max_plen
+
+Ergebniss muss: 64
+
+
 
 
 
