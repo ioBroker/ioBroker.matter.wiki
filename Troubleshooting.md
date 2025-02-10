@@ -33,11 +33,14 @@ Die folgenden Einstellungen für den ioBroker Host können helfen, wenn es Probl
 
 Als erstes herausfinden, welches die aktive Netzwerkschnittstelle ist.
 Konsole: ip a
+
 ![grafik](https://github.com/user-attachments/assets/b0bfa58e-a3e5-4c85-adf8-015dabb46964)
+
 
 Im Beispiel ist jetzt die aktive Netwerkschnittstelle: wlxc83a35b56a45
 
 Terminal: sudo nano /etc/sysctl.conf
+
 folgendes ändern bzw. hinzufügen (##### entspricht den Namen der aktiven Netzwerkschnittstelle, also bitte entsprechend ersetzen)
 
 - net.ipv6.conf.all.forwarding=0
@@ -46,27 +49,38 @@ folgendes ändern bzw. hinzufügen (##### entspricht den Namen der aktiven Netzw
 - net.ipv6.conf.########.accept_ra_rt_info_max_plen=64
 
 Ist eurer System mit wpa_supplicant konfiguriert, müsst ihr folgendes in die
+
 /etc/network/interfaces
+
 eintragen: (bei Konfiguration über networkmanager->?/IWCtl->siehe unten)
+
 Konsole: sudo nano /etc/network/interfaces
+
 folgendes ändern bzw. hinzufügen (##### entspricht den Namen der aktiven Netzwerkschnittstelle, also bitte entsprechend ersetzen)
 
 - iface ####### inet6 auto
 
 Ist eurer System mit IWCtl konfiguriert, müsst ihr folgendes in die
+
 /etc/iwd/main.conf
+
 eintragen:
+
 Konsole: sudo nano /etc/iwd/main.conf
+
 folgendes ändern bzw. hinzufügen:
 
 [Network]
+
 EnableIPv6=true
 
 
-reboot 
+Dann einen reboot  durchführen.
 
-danach die Kontrolle:
+Kontrolle der Einstellungen:
+
 (##### entspricht den Namen der aktiven Netzwerkschnittstelle, also bitte entsprechend ersetzen)
+
 
 sudo sysctl -n net.ipv6.conf.########.forwarding
 
