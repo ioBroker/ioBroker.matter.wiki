@@ -120,12 +120,15 @@ sudo nano /etc/dhcpcd.conf
 
 Dann mit dem Coursor ganz runter fahren, dann:
 
+
 noipv6
+
 noipv6rs
+
 
 einfügen
 
-Speichern und BeendenSpeichern und Beenden
+Speichern und Beenden
 ***
 ------------------------------
 
