@@ -39,7 +39,7 @@ Konsole: ip a
 
 Im Beispiel ist jetzt die aktive Netwerkschnittstelle: wlxc83a35b56a45
 
-Terminal: sudo nano /etc/sysctl.conf
+* Terminal: sudo nano /etc/sysctl.conf
 
 folgendes ändern bzw. hinzufügen (##### entspricht den Namen der aktiven Netzwerkschnittstelle, also bitte entsprechend ersetzen)
 
@@ -48,17 +48,24 @@ folgendes ändern bzw. hinzufügen (##### entspricht den Namen der aktiven Netzw
 - net.ipv6.conf.########.accept_ra=1
 - net.ipv6.conf.########.accept_ra_rt_info_max_plen=64
 
+`sudo sysctl -w net.ipv6.conf.####.accept_ra=2
+sudo sysctl -w net.ipv6.conf.####.accept_ra_rt_info_max_plen=64`
+
+***
+
 Ist eurer System mit wpa_supplicant (bei WLAN) bzw. Networkmanager konfiguriert, müsst ihr folgendes in die
 
 /etc/network/interfaces
 
 eintragen: (bei Konfiguration über systemd->? / IWCtl (Wlan)->siehe unten)
 
-Konsole: sudo nano /etc/network/interfaces
+* Konsole: sudo nano /etc/network/interfaces
 
-folgendes ändern bzw. hinzufügen (##### entspricht den Namen der aktiven Netzwerkschnittstelle, also bitte entsprechend ersetzen)
+* folgendes ändern bzw. hinzufügen (##### entspricht den Namen der aktiven Netzwerkschnittstelle, also bitte entsprechend ersetzen)
 
-- iface ####### inet6 auto
+* - iface ####### inet6 auto
+
+***
 
 Ist eurer System mit IWCtl konfiguriert, müsst ihr folgendes in die
 
@@ -66,31 +73,34 @@ Ist eurer System mit IWCtl konfiguriert, müsst ihr folgendes in die
 
 eintragen:
 
-Konsole: sudo nano /etc/iwd/main.conf
+* Konsole: sudo nano /etc/iwd/main.conf
 
-folgendes ändern bzw. hinzufügen:
+* folgendes ändern bzw. hinzufügen:
 
-[Network]
+* [Network]
 
-EnableIPv6=true
+* EnableIPv6=true
 
+***
 
 Dann einen reboot  durchführen.
+
+***
 
 Kontrolle der Einstellungen:
 
 (##### entspricht den Namen der aktiven Netzwerkschnittstelle, also bitte entsprechend ersetzen)
 
 
-sudo sysctl -n net.ipv6.conf.########.forwarding
+`sudo sysctl -n net.ipv6.conf.########.forwarding`
 
 Ergebniss muss: 0
 
-sudo sysctl -n net.ipv6.conf.#######.accept_ra
+`sudo sysctl -n net.ipv6.conf.#######.accept_ra`
 
 Ergebniss muss: 2
 
-sudo sysctl -n net.ipv6.conf.#######.accept_ra_rt_info_max_plen
+`sudo sysctl -n net.ipv6.conf.#######.accept_ra_rt_info_max_plen`
 
 Ergebniss muss: 64
 
@@ -104,6 +114,17 @@ iface ###### inet6 auto
 
       accept_ra 2
 
+------------------------------
+Raspberry Pi-Benutzer müssen möglicherweise die folgenden Zeilen hinzufügen, um zu verhindern, dass dhcpcd den accept_ra Wert überschreibt:
+
+sudo nano /etc/dhcpcd.conf
+
+**Dann mit dem Coursor ganz runter fahren, dann:**
+
+noipv6
+noipv6rs
+
+Speichern und Beenden
 ------------------------------
 
 
