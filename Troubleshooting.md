@@ -48,8 +48,8 @@ folgendes ändern bzw. hinzufügen (##### entspricht den Namen der aktiven Netzw
 - net.ipv6.conf.########.accept_ra=1
 - net.ipv6.conf.########.accept_ra_rt_info_max_plen=64
 
-`sudo sysctl -w net.ipv6.conf.####.accept_ra=2
-sudo sysctl -w net.ipv6.conf.####.accept_ra_rt_info_max_plen=64`
+`sudo sysctl -w net.ipv6.conf.####.accept_ra=2` 
+`sudo sysctl -w net.ipv6.conf.####.accept_ra_rt_info_max_plen=64`
 
 ***
 
@@ -111,20 +111,22 @@ zu schreiben:
 sudo nano /etc/networking/interfaces
 
 iface ###### inet6 auto
-
-      accept_ra 2
+ accept_ra 2
 
 ------------------------------
 Raspberry Pi-Benutzer müssen möglicherweise die folgenden Zeilen hinzufügen, um zu verhindern, dass dhcpcd den accept_ra Wert überschreibt:
 
 sudo nano /etc/dhcpcd.conf
 
-**Dann mit dem Coursor ganz runter fahren, dann:**
+Dann mit dem Coursor ganz runter fahren, dann:
 
 noipv6
 noipv6rs
 
-Speichern und Beenden
+einfügen
+
+Speichern und BeendenSpeichern und Beenden
+***
 ------------------------------
 
 
