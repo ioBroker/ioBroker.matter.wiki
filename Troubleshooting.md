@@ -45,11 +45,17 @@ folgendes ändern bzw. hinzufügen (##### entspricht den Namen der aktiven Netzw
 
 - net.ipv6.conf.all.forwarding=0
 - net.ipv6.conf.########.forwarding=0
-- net.ipv6.conf.########.accept_ra=1
+- net.ipv6.conf.########.accept_ra=2
 - net.ipv6.conf.########.accept_ra_rt_info_max_plen=64
 
+oder per Terminal: 
+
+`sudo sysctl -w net.ipv6.conf.####.forwarding=0`
+
 `sudo sysctl -w net.ipv6.conf.####.accept_ra=2` 
+
 `sudo sysctl -w net.ipv6.conf.####.accept_ra_rt_info_max_plen=64`
+
 
 ***
 
