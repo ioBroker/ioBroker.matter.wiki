@@ -135,10 +135,33 @@ noipv6rs
 einfügen
 
 Speichern und Beenden
+
 ***
-------------------------------
+
+### **Sonderfall Synology** (Stand 05.03.2025, DSM 7.2.2, Container Manager 24.0.2)
+Habt Ihr bspw. Docker mit MACVLAN auf einer Synology laufen, helfen die Änderungen in den Konfig-Dateien, wie weiter oben beschrieben, leider nicht.
+Der einzige aktuell bekannte Weg ist eine statische Route zum Thread Border Router (TBR) herzustellen. Diese kann man entweder im Netzwerkrouter (z.B. Fritzbox) oder auf der Synology selbst einrichten.
+
+Nun benötigt man die lokale ipv6 (ULA) des "Thread Border Routers (TBR)" sowie die ipv6 des "Thread-Gerätes" hinter dem TBR. Daraus ergibt sich die statische Route, die aus einem "Ziel" und einem "Gateway-Eintrag" besteht.
+
+**Wie könnte so eine Route aussehen?**
+* **Ziel**: entweder nur die eine ipv6 des Thread-Gerätes ODER besser gleich alle ips hinter dem TBR, indem man nur den "ersten Teil" angibt (man sagt auch Präfix + Global_ID + Subnet_ID)
+> Bsp.: **fdb2:4e20:390c:0:ada2:9a4b:e17f:cad4** (ip des einen Thread-Gerätes) ODER besser **fdb2:4e20:390c::** (das ist der erste Teil von "Präfix + Global_ID + Subnet_ID" mit der **Länge 48**)
+* **Gateway**: ipv6 des TBR im "normalen" Netzwerk
+> Bsp.: **fd7c:f3f8:4c39::1c10:c180:dd7f:3787**
+
+* ![Screenshot 2025-03-05 152650](https://github.com/user-attachments/assets/26d05395-beae-4a44-9c87-56e8883b1053)
 
 
+
+**Wie komme ich an die ipv6 des Thread-Gerätes?**
+* Im Log des Matter-Adapters taucht die ipv6 des zu verbindenden Thread-Gerätes auch bei einem Verbindungsfehler auf > muss man sich dann leider so raussuchen
+
+**Wie komme ich an die ipv6 des TBR?**
+* findet man in der Liste der Netzwerkgeräte im Netzwerk-Router
+
+
+***
 
 # Unterschiedliches Verhalten in den Ökosystemen
 In diesem Abschnitt wird gesammelt an welchen Stellen sich die verschiedenen Ökoysteme unterschiedlich verhalten
