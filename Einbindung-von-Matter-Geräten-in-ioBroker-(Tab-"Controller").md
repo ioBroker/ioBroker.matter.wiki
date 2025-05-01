@@ -82,6 +82,12 @@ Der Kopplungscode / QR Code, welcher auf dem Matter Gerät aufgedruckt ist, kann
 # Einstellungen / Informationen eines Nodes und dessen Gerätekacheln (Cluster)
 ![grafik](https://github.com/user-attachments/assets/d611f1f5-bc37-4b26-86ad-631ec53d4ba1)
 
+## (1) Verbindungseigenschaften
+Das Symbol zeigt an, ob das Gerät mit dem Matter Controller verbunden ist. Grün = verbunden, Rot = keine Verbindung
+Wenn ein Stern (*) an dem Symbol ist werden nach dem klicken auf das Icon weitere Verbindungseigenschaften angezeigt.
+
+* Subscription Maximum Interval: Dieser Wert gibt an, nach wievielen Sekunden sich das Gerät spätestens melden soll wenn es keine Daten zum updaten hat. Dieser Wert kann über das Zahnrad Icon verändert werden.
+
 ## (2) Icon Schalter "Gerät deaktivieren" bei Nodes
 Wenn das Gerät deaktiviert ist, dann baut der ioBroker Matter Controller keine Verbindung zu diesem Matter Gerät auf. Das Pairing zwischen dem ioBroker Matter Controller und Matter Device bleibt weiterhin bestehen. Die Deaktivierung sorgt somit dafür, dass unnötiger zyklischer Traffic in der Matter Kommunikation eingespart wird. 
 Diese Option kann z.B. dazu verwendet werden, die Steckdose für die Weihnachtsbeleuchtung zu deaktivieren welche aktuell nicht gebraucht wird.
@@ -89,11 +95,16 @@ Diese Option kann z.B. dazu verwendet werden, die Steckdose für die Weihnachtsb
 
 
 ## (7) Icon Zahnrad - "Dieses Gerät konfigurieren"
+
+* Subscription Maximum Interval (s, 0=Default): Mit dieser Zeitangabe wird dem Matter Gerät ein neuer Wunschwert für das Subscription Interval übergeben. Das Subscription Interval gibt an, nach wievielen Sekunden sich das Gerät spätestens melden soll wenn es keine Daten zum updaten hat. Es kann sein, das das Matter-Gerät diesen Wert nicht annimmt und selbst eine maximale Zeit für das Subscription Intervall festlegt.
+
+
+### Matter-Anwendungscluster-Daten freigeben und Matter-System-Cluster-Daten freigeben
 Wenn diese Optionen aktiviert werden, werden bei den objekten mehr states angelegt unter matter.0.controller.idxxx.GeraeteName.data bzw matter.0.controller.idxxx.RootNode-0
 Diese Option ist dann relevant, wenn Einstellungen geändert werden sollen, welche über die UI nicht konfiguriert werden können oder wenn es sich um nicht unterstützte Gerätetpyen handelt.
 
 
-### Verwendung der ioBroker Geräte kompatiblen States
+#### Verwendung der ioBroker Geräte kompatiblen States
 Dies ist der Standardmodus für alle unterstützten Gerätetypen, zu denen ioBroker einen passenden eigenen Gerätetyp hat.
 In diesem Fall ist die Funktionalität abstrahiert, wie sie in ioBroker definiert ist und wie sie für viele andere Adapterzustände abgebildet wird.
 Die abgebildete Funktionalität ist auf das beschränkt, was ioBroker für den Gerätetyp definiert und sollte alle normalen Operationen ermöglichen.
@@ -102,7 +113,7 @@ Wenn zusätzliche gerätespezifische Funktionen oder Einstellungen benötigt wer
 
 
 
-### Verwendung der "Application Cluster states" (müssen seperat aktiviert werden!)
+#### Verwendung der "Application Cluster states" (müssen seperat aktiviert werden!)
 Hinweis: Nur für fortgeschrittene Anwender!
 
 Manchmal kann es praktisch sein, auch weitere interne Details des Geräts zu sehen oder auf spezifische Funktionen des Geräts zuzugreifen.
@@ -118,7 +129,7 @@ Die genaue Definition der Befehlsfelder kann dem Dokument „Matter Application 
 
 
 
-### Verwendung der "System Cluster states" (müssen seperat aktiviert werden!)
+#### Verwendung der "System Cluster states" (müssen seperat aktiviert werden!)
 Hinweis: Nur für Experten!
 In allen normalen Anwendungsfällen sollten die System-Cluster-States nicht verwenden müssen.
 Die System-Cluster-States werden nur in besonderen Fällen und zur Fehlersuche oder zur eingehenden Untersuchung der Matter-Cluster-Daten benötigt.
@@ -127,8 +138,10 @@ Jegliche Änderungen an den beschreibbaren Zuständen können die Funktionalitä
 Verwenden diese States also nur, wenn du weißt, was du tust!
 
 
+## (11) Cluster Icon Zahnrad - "Dieses Gerät konfigurieren"
 
-
+* Attribute Polling Interval (s): Mit dem Polling Interval wird festgelegt in welchem Raster Informationen vom Matter Gerät abgefragt werden (z.B. der Batteriestatus). Beachte bei Batteriebetriebenen Geräten, das ein kurzes Intervall die Lebensdauer der Batterie beeinflussen wird.
+* Matter-Anwendungscluster-Daten freigeben und Matter-System-Cluster-Daten freigeben: siehe Abschnitt "(7) Icon Zahnrad - "Dieses Gerät konfigurieren""
 
 ## Usage information
 TBD
