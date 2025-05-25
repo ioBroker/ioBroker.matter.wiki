@@ -97,6 +97,7 @@ Diese Option kann z.B. dazu verwendet werden, die Steckdose für die Weihnachtsb
 ## (7) Icon Zahnrad - "Dieses Gerät konfigurieren"
 
 * Subscription Maximum Interval (s, 0=Default): Mit dieser Zeitangabe wird dem Matter Gerät ein neuer Wunschwert für das Subscription Interval übergeben. Das Subscription Interval gibt an, nach wievielen Sekunden sich das Gerät spätestens melden soll wenn es keine Daten zum updaten hat. Es kann sein, das das Matter-Gerät diesen Wert nicht annimmt und selbst eine maximale Zeit für das Subscription Intervall festlegt.
+** Hinweis: Aufgrund eines Bugs im Matter SDK funktioniert das Setzen des Subscription Intervals nicht bei Matter Geräten die nach der Matter Spezifikation kleiner als 1.4  entwickelt wurden (ggf. funktioniert es bei einzelnen Geräten schon, welche nach der Version 1.3 entwickelt wurden.) Siehe [issue](https://github.com/ioBroker/ioBroker.matter/issues/437#issuecomment-2906582513)
 
 
 ### Matter-Anwendungscluster-Daten freigeben und Matter-System-Cluster-Daten freigeben
