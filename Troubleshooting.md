@@ -205,6 +205,3 @@ Mit der Version iOS 18.4 werden neue Gerätetypen unsterstützt. Damit diese unt
     "role": "switch.light",
   },
 
-
-# Troubleshooting für den Matter Controller
-tbd
