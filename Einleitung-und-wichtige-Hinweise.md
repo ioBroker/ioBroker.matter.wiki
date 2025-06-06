@@ -59,7 +59,7 @@ Siehe Kapitel [Open Thread Border Router](#open-thread-border-router-otbr)
 * Wenn die iobroker Visu App für die Gerätekopplung verwenden wird, müssen mindestens folgende Versionen verwendet werden:
   * ioBroker Visu App: v1.3.2
   * iot Adapter: v3.4.4
-* Wenn die Matter Instanz (mit Controller nutzung) von einem Host auf einen anderen Host verschoben wird, dann kann es sein das es etwas dauert (durchaus 5-20minuten) bis sich alle Nodes wieder korrekt verbunden haben. Der Controller versucht immer zuerst die bisher genutzten Verbindungsadressen zu nutzen, um zum Gerät zu verbinden, die ggf. durch den Host wechsel ungültig geworden sind (ipv6 fe80 ...), bevor er die Geräte neu sucht. Auch die Geräte finden den Controller ggf. nicht selbst wegen der geänderten Adresse.
+* Wenn die Matter Instanz (mit Controller nutzung) von einem Host auf einen anderen Host verschoben wird, dann kann es sein das es etwas dauert (durchaus 5-20minuten) bis sich alle Nodes wieder korrekt verbunden haben. Der Controller versucht immer zuerst die bisher genutzten Verbindungsadressen zu nutzen, um zum Gerät zu verbinden, die ggf. durch den Host wechsel ungültig geworden sind (ipv6 fe80 ...), bevor er die Geräte neu sucht. Auch die Geräte finden den Controller ggf. nicht selbst wegen der geänderten Host Adresse, bis sich der Controller wieder mit den Geräten verbunden hat.
 
 
 # Allgemeine Vorraussetzungen
