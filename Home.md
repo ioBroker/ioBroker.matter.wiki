@@ -2,7 +2,7 @@
 
 Welcome to the ioBroker.matter wiki!
 
-# Beta Test
+# Matter Dokumentation
 
 * [Dokumentation 🇩🇪](Home) 
 * [Documentation 🇺🇸](Home-‐-EN)
