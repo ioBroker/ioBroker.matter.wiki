@@ -189,10 +189,17 @@ Wenn eine andere Logik benötigt wird, dann erzeuge vom entsprechenden Datenpunk
 Mit der Version iOS 18.4 werden neue Gerätetypen unsterstützt. Damit diese unter Apple auch angezeigt werden, müssen ALLE Apple Hubs im Netzwerk  inkl. aller Apple Handys die iOS Version 18.4 installiert haben, damit die neuen Gerätetypen sichtbar werden. Sobald ein Apple Hub/Handy nicht iOS 18.4 hat wird das neue Unterstützte Device nicht angezeigt.
 
 
-# Troubleshooting für Devices and Bridges
+# Troubleshooting
+## Devices and Bridges
 * Mit Alexa kann nur die Standard-Bridge auf einem Host verwendet werden. Mehrere Bridges zur Verwendung mit Alexa sind nur auf verschiedenen ioBroker Hosts möglich.
 * Nach einem Matter Adapter restart oder ioBroker Host reboot kann es bis zu 10 - 15 Minuten dauern bis sich alle Controller wieder neu verbunden haben
 * Wenn ein Ecosystem das Gerät als nicht verbunden anzeigt, insbesondere nach einem Neustart des Adapters, bedeutet dies in der Regel, dass der Controller sich noch nicht wieder mit dem Gerät verbunden hat. Dies kann einige Zeit dauern. Wenn die Verbindung nach ein paar Minuten nicht wiederhergestellt ist, überprüfe bitte die Verbindungsinformationen in der Benutzeroberfläche. Wenn ein Ökosystem überhaupt keine Verbindung herstellt, überprüfen bitte das ioBroker Log (ggf. Debug Loglevel aktivieren) und erstelle falls notwendig ein github issue.
+
+## Ökosystem Alexa
+* Wenn Geräte offline erscheinen oder doppelt angezeigt werden, liegt das oft an einer Mischung aus alten und neuen Echo-Modellen. Lösung: Entweder alle Echos aktualisieren oder die Anzahl der verbundenen Geräte reduzieren.
+
+## Thread Geräte
+* Thread Geräte am besten nur mit einem Ökosystem (Google, Apple, Alexa, ...) aktiv nutzen, da es passieren kann, dass dies negative Auswirkung auf die Batterielebensdauer der Threadgeräte haben kann und dass es beim dimmen von Lampen Probleme geben kann. 
 
 
 ## Known Bugs
