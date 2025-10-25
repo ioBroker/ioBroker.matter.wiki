@@ -54,7 +54,7 @@ Siehe Kapitel [Open Thread Border Router](#open-thread-border-router-otbr)
 * Ohne eine gültige [ioBroker Assistenten- oder Fernzugriffs-Lizenz](https://iobroker.pro/www/pricing#assistant) gelten folgende Limitierungen:
   * Anlegen von nur einer Bridge mit bis zu 5 Geräten in dieser Bridge
   * Anlegen von maximal 2 einzelnen Geräte
-* Mit einer gültigen ioBroker Assistenten- oder FernzugriffsLizenz sind diese Limitierungen aufgehoben (mit der Ausnahme beim Alexa-Ökosystem, wo aktuell nur maximal eine Bridge pro Adapter-Instanz unterstützt wird)
+* Mit einer gültigen ioBroker Assistenten- oder FernzugriffsLizenz sind diese Limitierungen aufgehoben
 * Um matterfähige Geräte direkt an den ioBroker Matter-Controller anlernen zu können wird idealerweise die ioBroker VISU App ([Android](https://play.google.com/store/apps/details?id=com.iobroker.visu&hl=de&pli=1) oder [Apple](https://apps.apple.com/de/app/iobroker-visu/id1673095774)), eine [ioBroker Assistenten- oder Fernzugriffs-Lizenz](https://iobroker.pro/www/pricing#assistant) sowie ein eingerichteter "Cloud IoT-Verbindung" (iot) Adapter benötigt. Matterfähige Geräte, welche schon im IP-Netzwerk sind (z.B. weil Sie schon über ein anderes Ökosystem angelernt wurden), können alternativ direkt über die Controller UI im Adapter angelernt werden. Auch ein anlernen übr das BLE vom ioBroker Host ohne die VISU App kann in bestimmten Fällen funktionieren, ist aber nicht so einfach wie mit der VISU App.
 * Wenn die iobroker Visu App für die Gerätekopplung verwenden wird, müssen mindestens folgende Versionen verwendet werden:
   * ioBroker Visu App: v1.3.2
@@ -77,7 +77,6 @@ Wichtig: Um mehr als 5 Bridged Devices oder zusätzliche separate Devices oder B
   * Für Google können zusätzliche Schritte notwendig sein - siehe https://github.com/project-chip/matter.js/blob/main/docs/ECOSYSTEMS.md#google-home-ecosystem
   * **Aqara Hub M3** und **Yandex** erlauben derzeit (ab November 2024) keine Kopplung von „nicht zertifizierten Geräten“!
 * Jedes Ökosystem hat unterschiedliche Grenzwerte für Geräte pro Bridge und dergleichen. Wenn also eine große Anzahl von Geräten (es gibt Testergebnisse bis zu 64, die zumindest bei Apple, Google und - etwas seltsam - Amazon funktionieren sollten) in einer Bridge zu Problemen führt, versuche bitte, sie auf mehrere Bridges aufzuteilen. 
-* Für Alexa kann derzeit nur die „Default Bridge“ auf einem Host verwendet werden. Mehrere Bridges zur Verwendung mit Alexa sind nur auf verschiedenen Hosts möglich.
 
 ### Voraussetzungen für die Verwendung von Matter-Geräten in ioBroker (auch bekannt als „Matter Controller“)
 * Wenn Matter Thread basierte Geräte mit dem ioBroker Matter Controller verunden werden sollen, wird ein ein Thread Border Router (TBR) im Netzwerk benötigt. Unter https://github.com/project-chip/matter.js/blob/main/docs/ECOSYSTEMS.md stehen weitere Informationen über die Ökosysteme und deren Thread-Unterstützung zur Verfügung. Weitere Informationen über Thread und auch darüber, wie ein eigenen TBR hinzugefügt werden kann, sind unter https://github.com/project-chip/matter.js/blob/main/docs/USAGE_THREAD.md dokumentiert.
