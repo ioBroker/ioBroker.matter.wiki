@@ -5,10 +5,6 @@ Auf dieser Seite werden die Einstellungen  im Tab "Allgemein" der ioBroker.matte
 ## Schnittstelle
 Wenn der ioBroker Host über mehr als eine aktive Netzwerkschnittstelle verfügt soll hier die zu verwendende Netzwerkschnittstelle ausgewählt werden.
 
-## Standard Bridge
-Diese Option ist nur für das Alexa Ökosystem relevant
-
-Das Alexa Ökosysteme unterstützt aktuell nur eine ioBroker Matter Bridge (über Port 5540). Mit dieser Einstellung wird festgelegt, welche ioBroker Matter Bridge die "Standard Brigde" ist, welche ins Alexa Ökosystem integriert werden kann.
 
 # Controller-Einstellungen
 ## Controller-Fabric-Label
