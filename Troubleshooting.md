@@ -40,14 +40,14 @@ Bei mir wäre das 2a02:8108:0:7f::127
 
 In der docker-compose mit dem Editor folgende
 Einstellungen:
-services:
-  iobroker:
-    restart: always
-    image: buanet/iobroker:latest-v11
-    container_name: iobroker
-    hostname: iobroker
-    volumes:
-      - /opt/iobroker/iobrokerdata:/opt/iobroker
+services:   
+  iobroker:   
+    restart: always   
+    image: buanet/iobroker:latest-v11   
+    container_name: iobroker   
+    hostname: iobroker   
+    volumes:   
+      - /opt/iobroker/iobrokerdata:/opt/iobroker   
     networks:  
       myvlan:  
        ipv4_address: 192.168.0.241  
