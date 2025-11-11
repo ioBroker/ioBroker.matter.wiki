@@ -25,9 +25,9 @@ Erfolgreich getestet mit Ubuntu 24.04, Debian 12 + Fritzbox 7530 mit DHCP + Defa
 
 ## IPv6 Konfiguration Docker MacVlan mit einer FritzBox
 
-IPV6 muss im Docker Daemon eingeschaltet sein. Dies steht in der Datei /etc/docker/daemon.json.
-Ich habe mit folgenden Befehlen eine Netzwerkschnittstelle mac0 erstellt.
-ip link add mac0 link eno1 type macvlan mode bridge
+IPV6 muss im Docker Daemon eingeschaltet sein. Dies steht in der Datei /etc/docker/daemon.json.   
+Ich habe mit folgenden Befehlen eine Netzwerkschnittstelle mac0 erstellt.   
+ip link add mac0 link eno1 type macvlan mode bridge   
 
 ip addr add 192.168.0.240/28 dev mac0
 
