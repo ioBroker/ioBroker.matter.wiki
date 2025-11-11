@@ -55,9 +55,7 @@ services:
       myvlan:
 
        ipv4_address: 192.168.0.241
-
 networks:
-
   myvlan:
 
     driver: macvlan
