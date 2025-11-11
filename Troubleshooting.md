@@ -23,6 +23,48 @@ Kurze Erklärung zum Thema SLAAC: https://www.elektronik-kompendium.de/sites/net
 
 Erfolgreich getestet mit Ubuntu 24.04, Debian 12 + Fritzbox 7530 mit DHCP + Defaulteinstellungen für "IPv6 Einstellungen"
 
+## IPv6 Konfiguration Docker MacVlan mit einer FritzBox
+
+IPV6 muss im Docker Daemon eingeschaltet sein. Dies steht in der Datei /etc/docker/daemon.json.
+
+In der FritzBox deren IPV6 Adresse suchen:
+Internet/Online Monitor/Verbindungsdetails
+Dort die IPV6 Adresse (nicht Präfix) heraussuchen
+Bei mir wäre das 2a02:8108:0:7f::127
+
+In der docker-compose mit dem Editor folgende
+Einstellungen:
+_services:_
+  _iobroker:_
+    _restart: always_
+    _image: buanet/iobroker:latest-v11_
+    _container_name: iobroker_
+    _hostname: iobroker_
+    _volumes:_
+      _- /opt/iobroker/iobrokerdata:/opt/iobroker_
+    _networks:_
+      _myvlan:_
+       _ipv4_address: 192.168.0.241_
+
+_networks:_
+  _myvlan:_
+    _driver: macvlan_
+    _driver_opts:_
+      _parent: mac0_
+    _enable_ipv6: true_
+    _ipam:_
+      _driver: default_
+      _config:_
+        _- subnet: 192.168.0.0/24_
+          _ip_range: 192.168.0.0/24_
+          _gateway: 192.168.0.1_
+        _- subnet: 2a02:8109:0:7f::/64_
+          _gateway: 2a02:8109:0:7f::127_
+
+Wichtig sind folgende Einträge in der Datei im Abschnitt „networks“:
+**enable_ipv6**: true   zum einschalten von IPV6 im MacVlan
+**Subnet**: hier kommt die ersten vier Kombinationen rein die Ihr aus der Fritzbox ausgelesen habe.
+**Gateway**: hier kommt die Adresse der FritzBox rein.
 
 
 
