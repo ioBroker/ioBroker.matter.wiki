@@ -34,32 +34,55 @@ Bei mir wäre das 2a02:8108:0:7f::127
 
 In der docker-compose mit dem Editor folgende
 Einstellungen:
-`_services:_`
-  `_iobroker:_`
-    `_restart: always_`
-    `_image: buanet/iobroker:latest-v11_`
-    `_container_name: iobroker_`
-    `_hostname: iobroker_`
-    `_volumes:_`
-      `_- /opt/iobroker/iobrokerdata:/opt/iobroker_`
-    `_networks:_`
-      `_myvlan:_`
-       `_ipv4_address: 192.168.0.241_`
+services:
 
-`_networks:_`
-  `_myvlan:_`
-    `_driver: macvlan_`
-    `_driver_opts:_`
-      `_parent: mac0_`
-    `_enable_ipv6: true_`
-    `_ipam:_`
-      `_driver: default_`
-      `_config:_`
-        `_- subnet: 192.168.0.0/24_`
-          `_ip_range: 192.168.0.0/24_`
-          `_gateway: 192.168.0.1_`
-        `_- subnet: 2a02:8109:0:7f::/64_`
-          `_gateway: 2a02:8109:0:7f::127_`
+  iobroker:
+
+    restart: always
+
+    image: buanet/iobroker:latest-v11
+
+    container_name: iobroker
+
+    hostname: iobroker
+
+    volumes:
+
+      - /opt/iobroker/iobrokerdata:/opt/iobroker
+
+    networks:
+
+      myvlan:
+
+       ipv4_address: 192.168.0.241
+
+networks:
+
+  myvlan:
+
+    driver: macvlan
+
+    driver_opts:
+
+      parent: mac0
+
+    enable_ipv6: true
+
+    ipam:
+
+      driver: default
+
+      config:
+
+        - subnet: 192.168.0.0/24
+
+          ip_range: 192.168.0.0/24
+
+          gateway: 192.168.0.1
+
+        - subnet: 2a02:8109:0:7f::/64
+
+          gateway: 2a02:8109:0:7f::127
 
 Wichtig sind folgende Einträge in der Datei im Abschnitt „networks“:
 **enable_ipv6**: true   zum einschalten von IPV6 im MacVlan
