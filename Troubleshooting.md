@@ -67,10 +67,10 @@ networks:
         - subnet: 2a02:8109:0:7f::/64   
           gateway: 2a02:8109:0:7f::127   
 
-Wichtig sind folgende Einträge in der Datei im Abschnitt „networks“:
-**enable_ipv6**: true   zum einschalten von IPV6 im MacVlan
-**Subnet**: hier kommt die ersten vier Kombinationen rein die Ihr aus der Fritzbox ausgelesen habe.
-**Gateway**: hier kommt die Adresse der FritzBox rein.
+Wichtig sind folgende Einträge in der Datei im Abschnitt „networks“:   
+**enable_ipv6**: true   zum einschalten von IPV6 im MacVlan   
+**Subnet**: hier kommt die ersten vier Kombinationen rein die Ihr aus der Fritzbox ausgelesen habe.   
+**Gateway**: hier kommt die Adresse der FritzBox rein.   
 
 
 
