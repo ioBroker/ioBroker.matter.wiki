@@ -26,6 +26,12 @@ Erfolgreich getestet mit Ubuntu 24.04, Debian 12 + Fritzbox 7530 mit DHCP + Defa
 ## IPv6 Konfiguration Docker MacVlan mit einer FritzBox
 
 IPV6 muss im Docker Daemon eingeschaltet sein. Dies steht in der Datei /etc/docker/daemon.json.
+Ich habe mit folgenden Befehlen eine Netzwerkschnittstelle mac0 erstellt.
+ip link add mac0 link eno1 type macvlan mode bridge
+
+ip addr add 192.168.0.240/28 dev mac0
+
+ifconfig mac0 up
 
 In der FritzBox deren IPV6 Adresse suchen:
 Internet/Online Monitor/Verbindungsdetails
@@ -35,52 +41,31 @@ Bei mir wäre das 2a02:8108:0:7f::127
 In der docker-compose mit dem Editor folgende
 Einstellungen:
 services:
-
   iobroker:
-
     restart: always
-
     image: buanet/iobroker:latest-v11
-
     container_name: iobroker
-
     hostname: iobroker
-
     volumes:
-
       - /opt/iobroker/iobrokerdata:/opt/iobroker
+    networks:  
+      myvlan:  
+       ipv4_address: 192.168.0.241  
 
-    networks:
-
-      myvlan:
-
-       ipv4_address: 192.168.0.241
-networks:
-  myvlan:
-
-    driver: macvlan
-
-    driver_opts:
-
-      parent: mac0
-
-    enable_ipv6: true
-
-    ipam:
-
-      driver: default
-
-      config:
-
-        - subnet: 192.168.0.0/24
-
-          ip_range: 192.168.0.0/24
-
-          gateway: 192.168.0.1
-
-        - subnet: 2a02:8109:0:7f::/64
-
-          gateway: 2a02:8109:0:7f::127
+networks:  
+  myvlan:  
+    driver: macvlan  
+    driver_opts:  
+      parent: mac0  
+    enable_ipv6: true  
+    ipam:  
+      driver: default   
+      config:  
+        - subnet: 192.168.0.0/24   
+          ip_range: 192.168.0.0/24   
+          gateway: 192.168.0.1   
+        - subnet: 2a02:8109:0:7f::/64   
+          gateway: 2a02:8109:0:7f::127   
 
 Wichtig sind folgende Einträge in der Datei im Abschnitt „networks“:
 **enable_ipv6**: true   zum einschalten von IPV6 im MacVlan
