@@ -51,7 +51,6 @@ Siehe Kapitel [Open Thread Border Router](#open-thread-border-router-otbr)
 
 ## ioBroker
 * Der Adapter arbeitet generell lokal - der iot Adapter und damit eine Cloud Connection (ioBroker Assistenten- oder Fernzugriffs-Lizenz) wird benötigt wenn man die iobroker Visu App nutzt um Matter Geräte initial mit dem Controller zu pairen. Sobald die Geräte für den Controller gepaired sind - oder man das ohne Visu App macht - wird keine Lizent benötigt.
-* Der ioBroker Matter Adapter braucht ~160 MByte RAM und dies kann auch mit vielen Geräten oder Bridges mehr sein, sollte aber dann im Betrieb weitestgehend stabil sein.
 * Ohne eine gültige [ioBroker Assistenten- oder Fernzugriffs-Lizenz](https://iobroker.pro/www/pricing#assistant) gelten folgende Limitierungen:
   * Anlegen von nur einer Bridge mit bis zu 5 Geräten in dieser Bridge
   * Anlegen von maximal 2 einzelnen Geräte
@@ -61,6 +60,7 @@ Siehe Kapitel [Open Thread Border Router](#open-thread-border-router-otbr)
   * ioBroker Visu App: v1.3.2
   * iot Adapter: v3.4.4
 * Wenn die Matter Instanz (mit Controller nutzung) von einem Host auf einen anderen Host verschoben wird, dann kann es sein das es etwas dauert (durchaus 5-20minuten) bis sich alle Nodes wieder korrekt verbunden haben. Der Controller versucht immer zuerst die bisher genutzten Verbindungsadressen zu nutzen, um zum Gerät zu verbinden, die ggf. durch den Host wechsel ungültig geworden sind (ipv6 fe80 ...), bevor er die Geräte neu sucht. Auch die Geräte finden den Controller ggf. nicht selbst wegen der geänderten Host Adresse, bis sich der Controller wieder mit den Geräten verbunden hat.
+* Der ioBroker Matter Adapter braucht ~160 MByte RAM und dies kann auch mit vielen Geräten oder Bridges mehr sein, sollte aber dann im Betrieb weitestgehend stabil sein.
 
 
 # Allgemeine Vorraussetzungen
