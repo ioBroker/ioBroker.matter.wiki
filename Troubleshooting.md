@@ -79,22 +79,60 @@ Eine weitere englischsprachige Anleitung ist hier: https://github.com/project-ch
 
 Die folgenden Einstellungen für den ioBroker Host können helfen, wenn es Probleme in der Kommunikation zu Thread Geräten über einen Matter Hub (z.B. von Google oder Apple) gibt.
 
+***
+
 Als erstes herausfinden, welches die aktive Netzwerkschnittstelle ist.
-Konsole: ip a
+Terminal: 
+`ip a`
 
 ![grafik](https://github.com/user-attachments/assets/b0bfa58e-a3e5-4c85-adf8-015dabb46964)
 
 
 Im Beispiel ist jetzt die aktive Netwerkschnittstelle: wlxc83a35b56a45
 
-* Terminal: sudo nano /etc/sysctl.conf
+***
+
+### Für Debian 13 (Trixie) und darauf basierenden Systemen
+Unter Debian 13 (Trixie) und generell bei aktuellen systemd-basierten Distributionen gibt es eine kleine Änderung im Umgang mit sysctl-Konfigurationen. Siehe hierzu https://www.debian.org/releases/trixie/release-notes/issues.de.html#etc-sysctl-conf-is-no-longer-honored
+
+Vor Debian 13 wurde im nächsten Absatz beschrieben /etc/sysctl.conf verwendet, seit Debian 13 jedoch bevorzugt systemd (bzw. systemd-sysctl.service).
+
+Die Anwendung der alten Methode kann dazu führen, dass wichtige Konfigurationseinträge nach einem Rechner-Neustart vergessen werden; insbesondere der Eintrag accept_ra_rt_info_max_plen=64 scheint dafür anfällig zu sein.
+Lege zur Lösung des Problems eine eigene Konfigurationsdatei in /etc/sysctl.d/ an, z.B. /etc/sysctl.d/99-sysctl.conf .
+
+Terminal: 
+
+`sudo nano /etc/sysctl.d/99-sysctl.conf`
+
+folgendes hinzufügen (##### entspricht den Namen der aktiven Netzwerkschnittstelle, also bitte entsprechend ersetzen)
+
+```
+net.ipv6.conf.all.forwarding = 0
+net.ipv6.conf.########.forwarding = 0
+net.ipv6.conf.########.accept_ra = 2
+net.ipv6.conf.########.accept_ra_rt_info_max_plen = 64
+```
+
+Falls eure /etc/sysctl.conf bereits Einträge enthält, sollten diese auch in die neue Datei übertragen werden. Abspeichern nicht vergessen !
+
+Danach sofort aktivieren: 
+`sudo sysctl --system`
+
+
+### Für Debian 12 sowie frühere Versionen und darauf basierenden Systeme
+
+Terminal: 
+
+`sudo nano /etc/sysctl.conf`
 
 folgendes ändern bzw. hinzufügen (##### entspricht den Namen der aktiven Netzwerkschnittstelle, also bitte entsprechend ersetzen)
 
-- net.ipv6.conf.all.forwarding=0
-- net.ipv6.conf.########.forwarding=0
-- net.ipv6.conf.########.accept_ra=2
-- net.ipv6.conf.########.accept_ra_rt_info_max_plen=64
+```
+net.ipv6.conf.all.forwarding=0
+net.ipv6.conf.########.forwarding=0
+net.ipv6.conf.########.accept_ra=2
+net.ipv6.conf.########.accept_ra_rt_info_max_plen=64
+```
 
 oder per Terminal: 
 
@@ -107,33 +145,30 @@ oder per Terminal:
 
 ***
 
-Ist eurer System mit wpa_supplicant (bei WLAN) bzw. Networkmanager konfiguriert, müsst ihr folgendes in die
+Ist eurer System mit wpa_supplicant (bei WLAN) bzw. Networkmanager konfiguriert, müsst ihr folgendes in die /etc/network/interfaces eintragen: (bei Konfiguration über systemd->? / IWCtl (Wlan)->siehe unten)
 
-/etc/network/interfaces
+Terminal: 
 
-eintragen: (bei Konfiguration über systemd->? / IWCtl (Wlan)->siehe unten)
+`sudo nano /etc/network/interfaces`
 
-* Konsole: sudo nano /etc/network/interfaces
+folgendes ändern bzw. hinzufügen (##### entspricht den Namen der aktiven Netzwerkschnittstelle, also bitte entsprechend ersetzen)
 
-* folgendes ändern bzw. hinzufügen (##### entspricht den Namen der aktiven Netzwerkschnittstelle, also bitte entsprechend ersetzen)
-
-* - iface ####### inet6 auto
+`- iface ####### inet6 auto`
 
 ***
 
-Ist eurer System mit IWCtl konfiguriert, müsst ihr folgendes in die
+Ist eurer System mit IWCtl konfiguriert, müsst ihr folgendes in die /etc/iwd/main.conf eintragen:
 
-/etc/iwd/main.conf
+Terminal: 
 
-eintragen:
+`sudo nano /etc/iwd/main.conf`
 
-* Konsole: sudo nano /etc/iwd/main.conf
+folgendes ändern bzw. hinzufügen:
 
-* folgendes ändern bzw. hinzufügen:
-
-* [Network]
-
-* EnableIPv6=true
+```
+[Network]
+EnableIPv6=true
+```
 
 ***
 
@@ -159,26 +194,26 @@ Ergebniss muss: 2
 Ergebniss muss: 64
 
 ------------------------------
-Sollte nach einem Reboot der wert bei accept_ra nicht "2" sein, kann es helfen, dieses in die
-/etc/network/interfaces
-zu schreiben:
-sudo nano /etc/networking/interfaces
+Sollte nach einem Reboot der wert bei accept_ra nicht "2" sein, kann es helfen, dieses in die /etc/network/interfaces zu schreiben:
 
+```sudo nano /etc/networking/interfaces```
+
+```
 iface ###### inet6 auto
  accept_ra 2
+```
 
 ------------------------------
 Raspberry Pi-Benutzer müssen möglicherweise die folgenden Zeilen hinzufügen, um zu verhindern, dass dhcpcd den accept_ra Wert überschreibt:
 
-sudo nano /etc/dhcpcd.conf
+`sudo nano /etc/dhcpcd.conf`
 
 Dann mit dem Coursor ganz runter fahren, dann:
 
-
+```
 noipv6
-
 noipv6rs
-
+```
 
 einfügen
 
