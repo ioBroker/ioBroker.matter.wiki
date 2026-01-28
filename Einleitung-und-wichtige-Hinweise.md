@@ -102,3 +102,7 @@ Es gibt auch Geräte wie https://store-eu.gl-inet.com/de/products/gl-s20-iot-gat
 ### Anlernen von Matter-over-Thread Geräte mit einem OTBR
 Aktuell ist die Verwendung von einem OTBR + ioBroker VISU App zum anlernen von Matter-over-Thread Geräten (noch) nicht möglich. In diesem Fall muss man die BLE Funktion im ioBroker Matter Controller (siehe Screenshot) / ioBroker Host verwenden und das Matter-over-Thread Gerät muss dann auch in der Nähe des ioBroker Hosts (der das BLE bereitstellt) sein.
 ![grafik](https://github.com/user-attachments/assets/28cc5695-fa7d-47f6-8e18-7c62513d4ff4)
+
+# Community Anleitungen
+- Matter ohne Cloud und Assistent mit Ikea: https://forum.iobroker.net/topic/83697/matter-ohne-cloud-und-assistent-mit-ikea
+- Matter over Thread/Matter over Wlan Voraussetzung: https://forum.iobroker.net/topic/83705/matter-over-thread-matter-over-wlan-voraussetzung
