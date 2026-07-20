@@ -283,6 +283,69 @@ Mit der Version iOS 18.4 werden neue Gerätetypen unsterstützt. Damit diese unt
 ## Thread Geräte
 * Thread Geräte am besten nur mit einem Ökosystem (Google, Apple, Alexa, ...) aktiv nutzen, da es passieren kann, dass dies negative Auswirkung auf die Batterielebensdauer der Threadgeräte haben kann und dass es beim dimmen von Lampen Probleme geben kann. 
 
+## Docker auf QNAP (IPv6 & MacVlan via Portainer)
+
+Soll Matter im ioBroker in einem Docker-Container auf einem QNAP-NAS betrieben werden, wird zwingend eine funktionsfähige IPv6-Verbindung benötigt. Der von QNAP standardmäßig bereitgestellte `qnet`-Treiber unterstützt leider nur IPv4. Zudem existiert in Portainer ein bekannter Fehler (Bug), durch den direkt über die GUI erstellte MacVlan-Netzwerke nach dem Speichern oft nicht korrekt übernommen oder abgespeichert werden.
+
+Die zuverlässigste Lösung ist daher die Erstellung des MacVlan-Netzwerks über einen **Portainer Stack (Docker Compose)**. Ein kleiner Dummy-Container (`alpine`) sorgt dafür, dass das definierte Netzwerk dauerhaft aktiv bleibt.
+
+---
+
+### Schritt-für-Schritt-Anleitung
+
+#### 1. IPv6 am QNAP NAS aktivieren
+Stelle sicher, dass in den QNAP-Netzwerkeinstellungen (Netzwerk- und virtueller Switch) IPv6 auf dem entsprechenden virtuellen Switch bzw. der Netzwerkschnittstelle aktiviert ist.
+
+#### 2. Netzwerk-Informationen ermitteln
+Notiere dir folgende Daten aus deinen Router- bzw. QNAP-Netzwerkeinstellungen:
+* Name der Bridge/Schnittstelle am QNAP (z. B. `br0` oder `eth0`)
+* Dein IPv4-Subnetz und Gateway (z. B. `10.0.0.0/24` und `10.0.0.1`)
+* Dein IPv6-Subnetz und Gateway (z. B. dein ULA/Link-Local Präfix wie `fe80::/64` oder dein globales Präfix aus den QNAP-Netzwerkinformationen)
+
+#### 3. MacVlan-Netzwerk via Portainer Stack anlegen
+Erstelle in Portainer unter **Stacks** einen neuen Stack (z. B. `matter-network`) mit folgendem Inhalt. Passe dabei die Werte für `parent`, `subnet` und `gateway` an deine Umgebung an:
+
+```yaml
+version: '2'
+
+services:
+  network_holder:
+    image: alpine:latest
+    # Hält den Container mit minimaler Systemlast dauerhaft aktiv, damit das Netzwerk bestehen bleibt
+    command: sh -c "while true; do sleep 3600; done"
+    restart: always
+    networks:
+      - iobroker-macvlan
+
+networks:
+  iobroker-macvlan:
+    driver: macvlan
+    driver_opts:
+      parent: br0 # Hier das Anbindungs-Interface deines QNAP eintragen (z.B. br0)
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: 10.0.0.0/24
+          gateway: 10.0.0.1
+        - subnet: fe80::/64 # Dein IPv6-Subnetz eintragen
+          gateway: fe80::1   # Dein IPv6-Gateway eintragen
+```
+
+4. **ioBroker-Container neu konfigurieren:**
+   * Stoppe deinen bestehenden ioBroker-Container.
+   * Wechsle in den Container-Einstellungen das Netzwerk auf das neu erstellte `iobroker-macvlan`.
+   * Weise dem Container eine feste IP-Adresse aus deinem Subnetz zu.
+   * Starte den ioBroker-Container neu.
+
+   Nach dem Neustart steht IPv6 im Container zur Verfügung und der Matter-Adapter kann ordnungsgemäß hochfahren.
+
+5. **Systemneustart & Re-Initialisierung:**
+   Damit sich alle mDNS- und IPv6-Routen im Netzwerk (insbesondere zu Smart-Home-Assistenten wie Amazon Alexa) sauber aufbauen, wird folgende Neustart-Reihenfolge empfohlen:
+   * **Router** neu starten (sicherstellen, dass IPv6 im Router aktiv ist).
+   * **QNAP-NAS** komplett neu starten (startet dabei auch die Docker-Container sauber neu).
+   * **Smart Home Hubs / Controller** (z. B. Echo-Geräte / Alexa) neu starten.
+
+> **Hinweis:** Ein erneutes Koppeln oder Trennen der Matter-Bridge (z. B. von Alexa) ist nicht erforderlich. Die Verbindung bleibt erhalten bzw. baut sich nach dem Neustart automatisch über mDNS wieder auf.
 
 ## Known Bugs
 * Hue Lampen: Wer Aliase nutzt die mit "Devices" (Geräte) angelegt wurden und diese dann als Matter Device/Bridge bereitstellt kann aktuell HUE Lampen nicht über die App des Matter Ökosystems ein oder ausschalten. Ursache ist, dass die "role" beim "ON" State der Hue-Lampe im Alias nicht gesetzt wird ( https://github.com/ioBroker/ioBroker.devices/issues/363) . Workaround bis zum fix: Entweder über den Alias-Manager für diesen State die "common.role" auf "switch.light" setzen oder direkt das Alias Objekt alias.0.xxx.HueLampe.ON bearbeiten und im Abschnitt "common" die Zeile "role" hinzufügen.
