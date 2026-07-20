@@ -244,46 +244,8 @@ Nun benötigt man die lokale ipv6 (ULA) des "Thread Border Routers (TBR)" sowie 
 * findet man in der Liste der Netzwerkgeräte im Netzwerk-Router
 
 
-***
 
-# Unterschiedliches Verhalten in den Ökosystemen
-In diesem Abschnitt wird gesammelt an welchen Stellen sich die verschiedenen Ökoysteme unterschiedlich verhalten
-
-Generelle Informationen sind auch unter den folgenden Links zu finden:
-* https://github.com/project-chip/matter.js/blob/main/docs/ECOSYSTEMS.md#pairing-and-usage-information
-* https://github.com/project-chip/matter.js/blob/main/docs/TROUBLESHOOTING.md
-
-### Temperatur
-* Google: Der Temperaturwert wird in der App auf 0.5° gerundet angezeigt
-
-### Water leak Sensor
-* Google: Nicht unterstützt
-* Amazon: Nicht unterstützt
-
-## Rolläden / Blinds
-Der ioBroker Matter Adapter wird für Rolläden
-0% = Rolladen geschlossen/unten (kein Licht kommt durch)
-100% = Rolladen offen/oben (Licht kommt vollständig durch)
-
-Wenn eine andere Logik benötigt wird, dann erzeuge vom entsprechenden Datenpunkt ein Alias. Mit rechtsklick kann der Alias bearbeitet werden und dort kann die Konvertierungsfunktion dazu verwendet werden die Behanghöhe zu invertieren, z.B. anstatt "val" wird "100-val" verwendet. 
-
-## Apple
-### Anzeige von neuen Matter Geräten unter iOS 18.4
-Mit der Version iOS 18.4 werden neue Gerätetypen unsterstützt. Damit diese unter Apple auch angezeigt werden, müssen ALLE Apple Hubs im Netzwerk  inkl. aller Apple Handys die iOS Version 18.4 installiert haben, damit die neuen Gerätetypen sichtbar werden. Sobald ein Apple Hub/Handy nicht iOS 18.4 hat wird das neue Unterstützte Device nicht angezeigt.
-
-
-# Troubleshooting
-## Devices and Bridges
-* Nach einem Matter Adapter restart oder ioBroker Host reboot kann es bis zu 10 - 15 Minuten dauern bis sich alle Controller wieder neu verbunden haben
-* Wenn ein Ecosystem das Gerät als nicht verbunden anzeigt, insbesondere nach einem Neustart des Adapters, bedeutet dies in der Regel, dass der Controller sich noch nicht wieder mit dem Gerät verbunden hat. Dies kann einige Zeit dauern. Wenn die Verbindung nach ein paar Minuten nicht wiederhergestellt ist, überprüfe bitte die Verbindungsinformationen in der Benutzeroberfläche. Wenn ein Ökosystem überhaupt keine Verbindung herstellt, überprüfen bitte das ioBroker Log (ggf. Debug Loglevel aktivieren) und erstelle falls notwendig ein github issue.
-
-## Ökosystem Alexa
-* Wenn ioBroker Matter Devices oder Bridges in Alexa offline sind oder dort doppelt angezeigt werden, liegt das oft an einer Mischung aus alten und neuen Echo-Modellen. Lösung: Alle Echos aktualisieren und wenn dies nicht hilft, die Anzahl der verbundenen Geräte reduzieren.
-
-## Thread Geräte
-* Thread Geräte am besten nur mit einem Ökosystem (Google, Apple, Alexa, ...) aktiv nutzen, da es passieren kann, dass dies negative Auswirkung auf die Batterielebensdauer der Threadgeräte haben kann und dass es beim dimmen von Lampen Probleme geben kann. 
-
-## Docker auf QNAP (IPv6 & MacVlan via Portainer)
+# Docker auf QNAP (IPv6 & MacVlan via Portainer)
 
 Soll Matter im ioBroker in einem Docker-Container auf einem QNAP-NAS betrieben werden, wird zwingend eine funktionsfähige IPv6-Verbindung benötigt. Der von QNAP standardmäßig bereitgestellte `qnet`-Treiber unterstützt leider nur IPv4. Zudem existiert in Portainer ein bekannter Fehler (Bug), durch den direkt über die GUI erstellte MacVlan-Netzwerke nach dem Speichern oft nicht korrekt übernommen oder abgespeichert werden.
 
@@ -291,18 +253,18 @@ Die zuverlässigste Lösung ist daher die Erstellung des MacVlan-Netzwerks über
 
 ---
 
-### Schritt-für-Schritt-Anleitung
+## Schritt-für-Schritt-Anleitung
 
-#### 1. IPv6 am QNAP NAS aktivieren
+### 1. IPv6 am QNAP NAS aktivieren
 Stelle sicher, dass in den QNAP-Netzwerkeinstellungen (Netzwerk- und virtueller Switch) IPv6 auf dem entsprechenden virtuellen Switch bzw. der Netzwerkschnittstelle aktiviert ist.
 
-#### 2. Netzwerk-Informationen ermitteln
+### 2. Netzwerk-Informationen ermitteln
 Notiere dir folgende Daten aus deinen Router- bzw. QNAP-Netzwerkeinstellungen:
 * Name der Bridge/Schnittstelle am QNAP (z. B. `br0` oder `eth0`)
 * Dein IPv4-Subnetz und Gateway (z. B. `10.0.0.0/24` und `10.0.0.1`)
 * Dein IPv6-Subnetz und Gateway (z. B. dein ULA/Link-Local Präfix wie `fe80::/64` oder dein globales Präfix aus den QNAP-Netzwerkinformationen)
 
-#### 3. MacVlan-Netzwerk via Portainer Stack anlegen
+### 3. MacVlan-Netzwerk via Portainer Stack anlegen
 Erstelle in Portainer unter **Stacks** einen neuen Stack (z. B. `matter-network`) mit folgendem Inhalt. Passe dabei die Werte für `parent`, `subnet` und `gateway` an deine Umgebung an:
 
 ```yaml
@@ -346,6 +308,45 @@ networks:
    * **Smart Home Hubs / Controller** (z. B. Echo-Geräte / Alexa) neu starten.
 
 > **Hinweis:** Ein erneutes Koppeln oder Trennen der Matter-Bridge (z. B. von Alexa) ist nicht erforderlich. Die Verbindung bleibt erhalten bzw. baut sich nach dem Neustart automatisch über mDNS wieder auf.
+
+
+# Unterschiedliches Verhalten in den Ökosystemen
+In diesem Abschnitt wird gesammelt an welchen Stellen sich die verschiedenen Ökoysteme unterschiedlich verhalten
+
+Generelle Informationen sind auch unter den folgenden Links zu finden:
+* https://github.com/project-chip/matter.js/blob/main/docs/ECOSYSTEMS.md#pairing-and-usage-information
+* https://github.com/project-chip/matter.js/blob/main/docs/TROUBLESHOOTING.md
+
+### Temperatur
+* Google: Der Temperaturwert wird in der App auf 0.5° gerundet angezeigt
+
+### Water leak Sensor
+* Google: Nicht unterstützt
+* Amazon: Nicht unterstützt
+
+## Rolläden / Blinds
+Der ioBroker Matter Adapter wird für Rolläden
+0% = Rolladen geschlossen/unten (kein Licht kommt durch)
+100% = Rolladen offen/oben (Licht kommt vollständig durch)
+
+Wenn eine andere Logik benötigt wird, dann erzeuge vom entsprechenden Datenpunkt ein Alias. Mit rechtsklick kann der Alias bearbeitet werden und dort kann die Konvertierungsfunktion dazu verwendet werden die Behanghöhe zu invertieren, z.B. anstatt "val" wird "100-val" verwendet. 
+
+## Apple
+### Anzeige von neuen Matter Geräten unter iOS 18.4
+Mit der Version iOS 18.4 werden neue Gerätetypen unsterstützt. Damit diese unter Apple auch angezeigt werden, müssen ALLE Apple Hubs im Netzwerk  inkl. aller Apple Handys die iOS Version 18.4 installiert haben, damit die neuen Gerätetypen sichtbar werden. Sobald ein Apple Hub/Handy nicht iOS 18.4 hat wird das neue Unterstützte Device nicht angezeigt.
+
+
+# Troubleshooting
+## Devices and Bridges
+* Nach einem Matter Adapter restart oder ioBroker Host reboot kann es bis zu 10 - 15 Minuten dauern bis sich alle Controller wieder neu verbunden haben
+* Wenn ein Ecosystem das Gerät als nicht verbunden anzeigt, insbesondere nach einem Neustart des Adapters, bedeutet dies in der Regel, dass der Controller sich noch nicht wieder mit dem Gerät verbunden hat. Dies kann einige Zeit dauern. Wenn die Verbindung nach ein paar Minuten nicht wiederhergestellt ist, überprüfe bitte die Verbindungsinformationen in der Benutzeroberfläche. Wenn ein Ökosystem überhaupt keine Verbindung herstellt, überprüfen bitte das ioBroker Log (ggf. Debug Loglevel aktivieren) und erstelle falls notwendig ein github issue.
+
+## Ökosystem Alexa
+* Wenn ioBroker Matter Devices oder Bridges in Alexa offline sind oder dort doppelt angezeigt werden, liegt das oft an einer Mischung aus alten und neuen Echo-Modellen. Lösung: Alle Echos aktualisieren und wenn dies nicht hilft, die Anzahl der verbundenen Geräte reduzieren.
+
+## Thread Geräte
+* Thread Geräte am besten nur mit einem Ökosystem (Google, Apple, Alexa, ...) aktiv nutzen, da es passieren kann, dass dies negative Auswirkung auf die Batterielebensdauer der Threadgeräte haben kann und dass es beim dimmen von Lampen Probleme geben kann. 
+
 
 ## Known Bugs
 * Hue Lampen: Wer Aliase nutzt die mit "Devices" (Geräte) angelegt wurden und diese dann als Matter Device/Bridge bereitstellt kann aktuell HUE Lampen nicht über die App des Matter Ökosystems ein oder ausschalten. Ursache ist, dass die "role" beim "ON" State der Hue-Lampe im Alias nicht gesetzt wird ( https://github.com/ioBroker/ioBroker.devices/issues/363) . Workaround bis zum fix: Entweder über den Alias-Manager für diesen State die "common.role" auf "switch.light" setzen oder direkt das Alias Objekt alias.0.xxx.HueLampe.ON bearbeiten und im Abschnitt "common" die Zeile "role" hinzufügen.
